@@ -53,10 +53,28 @@ export function HighlightsStrip() {
         }}>
           <span style={{ fontFamily: T.sans, fontSize: 11, fontWeight: 600, letterSpacing: "3px", textTransform: "uppercase", color: T.textFaint }}>Featured In</span>
 
+          {/* Wrapping these by width left a ragged 4/3/1 on a phone, with one logo
+              stranded on its own row. There are eight, so a fixed two-column grid
+              divides evenly and every logo gets the same optical room. Desktop has
+              space for a single centred row and keeps the flex wrap. */}
           <div style={{
-            marginTop: 24, display: "flex", flexWrap: "wrap",
-            justifyContent: "center", alignItems: "center",
-            columnGap: isMobile ? 26 : 44, rowGap: isMobile ? 18 : 26,
+            marginTop: 24,
+            alignItems: "center",
+            ...(isMobile
+              ? {
+                  display: "grid",
+                  gridTemplateColumns: "1fr 1fr",
+                  justifyItems: "center",
+                  columnGap: 24,
+                  rowGap: 26,
+                }
+              : {
+                  display: "flex",
+                  flexWrap: "wrap",
+                  justifyContent: "center",
+                  columnGap: 44,
+                  rowGap: 26,
+                }),
           }}>
             {press.filter((p) => p.logo).map((p) => (
               <img
@@ -64,8 +82,12 @@ export function HighlightsStrip() {
                 src={p.logo}
                 alt={p.name}
                 style={{
-                  height: (p.logoHeight || 18) * (isMobile ? 0.82 : 1),
-                  width: "auto", display: "block", opacity: 0.62,
+                  // 0.92 rather than full size: the widest masthead is 147px at 1.0,
+                  // and a half-width cell is only 147px on a 360px phone. maxWidth
+                  // plus contain is the backstop for anything narrower still.
+                  height: (p.logoHeight || 18) * (isMobile ? 0.92 : 1),
+                  width: "auto", maxWidth: "100%", objectFit: "contain",
+                  display: "block", opacity: 0.62,
                 }}
               />
             ))}
