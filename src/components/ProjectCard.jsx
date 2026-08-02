@@ -1,12 +1,13 @@
-import { useState, useRef, useContext } from 'react';
+import { useState, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import { T } from '../data/tokens';
 import { useScrollProgress } from '../hooks/useScrollProgress';
-import { ProjectContext } from '../context/ProjectContext';
+import { urlForTitle } from '../data/experiences';
 
 export function ProjectCard({ project, index, variant = "square", compact = false, mosaic = false }) {
   const [hovered, setHovered] = useState(false);
   const [imgLoaded, setImgLoaded] = useState(false);
-  const { setActiveProject } = useContext(ProjectContext);
+  const href = urlForTitle(project.title);
   const cardRef = useRef(null);
   const progress = useScrollProgress(cardRef);
   // Card fades/slides in based on scroll position — appears during 0.05–0.3 range
@@ -15,21 +16,27 @@ export function ProjectCard({ project, index, variant = "square", compact = fals
   const parallaxY = enterOpacity >= 1 ? (progress - 0.5) * -20 : 0;
   const aspectMap = { hero: "21/9", square: "4/3", tall: "3/4" };
 
+  // A real anchor, not a click handler: middle-click, cmd-click and crawlers all
+  // need this to be a link. Falls back to a plain div if a project has no page yet.
+  const Wrapper = href ? Link : 'div';
+  const wrapperProps = href
+    ? { to: href, "aria-label": `View ${project.title}` }
+    : { "aria-label": project.title };
+
   return (
-    <div
+    <Wrapper
       ref={cardRef}
-      role="button"
-      tabIndex={0}
-      aria-label={`View ${project.title}`}
-      onClick={() => setActiveProject(project)}
-      onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setActiveProject(project); } }}
+      {...wrapperProps}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       style={{
         opacity: enterOpacity,
         transform: `translateY(${enterY + parallaxY}px)`,
-        cursor: "pointer",
+        cursor: href ? "pointer" : "default",
         outline: "none",
+        display: "block",
+        textDecoration: "none",
+        color: "inherit",
         ...(mosaic ? { height: "100%" } : {}),
       }}
     >
@@ -75,21 +82,9 @@ export function ProjectCard({ project, index, variant = "square", compact = fals
                 {project.title}
               </h3>
             </div>
-            {variant === "hero" && (
-              <div style={{
-                width: 36, height: 36,
-                border: "1px solid #fff",
-                display: "flex", alignItems: "center", justifyContent: "center",
-                flexShrink: 0,
-              }}>
-                <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
-                  <path d="M3 8H13M13 8L8 3M13 8L8 13" stroke="#fff" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </div>
-            )}
           </div>
         </div>
       </div>
-    </div>
+    </Wrapper>
   );
 }

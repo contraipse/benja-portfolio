@@ -1,13 +1,11 @@
 import { useState, useEffect, useRef } from 'react';
 import { T } from '../data/tokens';
 import { useIsMobile } from '../hooks/useIsMobile';
-import { SnakeGame } from './SnakeGame';
 
 export default function Hero() {
   const isMobile = useIsMobile();
   const [loaded, setLoaded] = useState(false);
   const [mousePos, setMousePos] = useState({ x: 0.5, y: 0.5 });
-  const [showSnake, setShowSnake] = useState(false);
   const sectionRef = useRef(null);
   const inViewRef = useRef(true);
   const rafRef = useRef(null);
@@ -44,19 +42,6 @@ export default function Hero() {
     };
   }, []);
 
-  // Secret trigger: press S to find the snake (desktop only)
-  useEffect(() => {
-    if (isMobile) return;
-    const onKey = (e) => {
-      if (showSnake) return;
-      if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
-      if (e.metaKey || e.ctrlKey || e.altKey) return;
-      if (e.key === "s" || e.key === "S") setShowSnake(true);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [isMobile, showSnake]);
-
   const reveal = (delay) => ({
     opacity: loaded ? 1 : 0,
     transform: loaded ? "translateY(0)" : "translateY(28px)",
@@ -64,10 +49,7 @@ export default function Hero() {
   });
 
   const kineticWord = (
-    <span
-      onClick={!isMobile ? () => setShowSnake(true) : undefined}
-      style={{ fontStyle: "italic", cursor: isMobile ? "default" : "pointer", whiteSpace: "nowrap" }}
-    >
+    <span style={{ fontStyle: "italic", whiteSpace: "nowrap" }}>
       {isMobile ? (
         <span style={{ display: "inline-flex" }}>
           {"movements".split("").map((ch, i) => (
@@ -141,8 +123,7 @@ export default function Hero() {
         color: T.text,
         maxWidth: 1500,
         margin: 0,
-        paddingBottom: isMobile ? 32 : 48,
-        borderBottom: `1px solid ${T.border}`,
+        paddingBottom: isMobile ? 14 : 20,
       }}>
         {isMobile ? (
           <>I create experiences that turn moments into {kineticWord}.</>
@@ -150,6 +131,25 @@ export default function Hero() {
           <>I create experiences that<br />turn moments into {kineticWord}.</>
         )}
       </h1>
+
+      {/* Range, set as option 8: the connecting words drop back so the two poles
+          carry the line. The tones are deliberately close, a step either side of
+          the muted text colour, so it reads as one sentence with emphasis rather
+          than two different pieces of text. */}
+      <p style={{
+        ...reveal(0.34),
+        fontFamily: T.sans,
+        fontSize: isMobile ? 15 : 19,
+        lineHeight: 1.5,
+        color: "#9A948A",
+        margin: 0,
+        maxWidth: 620,
+        paddingBottom: isMobile ? 32 : 48,
+        borderBottom: `1px solid ${T.border}`,
+      }}>
+        From <span style={{ color: "#4C473F", fontWeight: 500 }}>underground immersive festivals</span>
+        {" "}to <span style={{ color: "#4C473F", fontWeight: 500 }}>flagship conferences</span>.
+      </p>
 
       {/* Showreel — square corners, below the line */}
       <figure style={{ ...reveal(0.5), margin: 0, paddingTop: isMobile ? 32 : 48 }}>
@@ -162,15 +162,14 @@ export default function Hero() {
           <video
             autoPlay loop muted playsInline preload="auto"
             aria-label="Showreel of experiential work"
-            poster="img/hero-poster.jpg"
+            poster="/img/hero-poster.jpg"
             style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
           >
-            <source src="img/hero-reel.mp4" type="video/mp4" />
+            <source src="/img/hero-reel.mp4" type="video/mp4" />
           </video>
         </div>
       </figure>
 
-      {showSnake && <SnakeGame onClose={() => setShowSnake(false)} />}
     </section>
   );
 }

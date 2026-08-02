@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useIsomorphicLayoutEffect } from './useIsomorphicLayoutEffect';
 
 /*
  * Shared scroll subscription.
@@ -40,8 +41,13 @@ function subscribe(fn) {
 }
 
 export function useScrollProgress(ref) {
-  const [progress, setProgress] = useState(0);
-  useEffect(() => {
+  // Start at "fully in view" everywhere, server and client alike. Two reasons:
+  // the prerendered HTML must not carry opacity:0 on every card, which is the
+  // content the prerender exists to expose; and the first client render has to
+  // match that HTML or hydration fails. Seeding 1 on the server and 0 in the
+  // browser did exactly that and cost a full client re-render of the page.
+  const [progress, setProgress] = useState(1);
+  useIsomorphicLayoutEffect(() => {
     const compute = () => {
       const el = ref.current;
       if (!el) return;

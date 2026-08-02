@@ -1,13 +1,16 @@
-import { useState } from 'react';
+
 import { T } from '../data/tokens';
 import { useInView } from '../hooks/useInView';
 import { useIsMobile } from '../hooks/useIsMobile';
 
+const EMAIL = 'hello@benja.art';
+const LINKEDIN = 'https://www.linkedin.com/in/benjajuster/';
+
 // -- FOOTER --
 function Footer() {
   const [footerRef, visible] = useInView({ threshold: 0.05 });
-  const [btnHover, setBtnHover] = useState(false);
   const isMobile = useIsMobile();
+
 
   return (
     <footer ref={footerRef} style={{
@@ -43,29 +46,55 @@ function Footer() {
           </span>
         </h2>
 
-        {/* CTA button */}
+        {/* Contact details */}
         <div style={{
           opacity: visible ? 1 : 0, transform: visible ? "translateY(0)" : "translateY(20px)",
           transition: "all 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.5s", marginTop: T.s.xxl,
         }}>
-          <a
-            href="mailto:benjajuster@gmail.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            onMouseEnter={isMobile ? undefined : () => setBtnHover(true)}
-            onMouseLeave={isMobile ? undefined : () => setBtnHover(false)}
-            style={{
-              display: "inline-flex", alignItems: "center", gap: T.s.sm + 4,
-              padding: isMobile ? `${T.s.md}px ${T.s.xl}px` : `${T.s.lg - 4}px ${T.s.xxl - 8}px`,
-              background: T.text,
-              color: T.bg, textDecoration: "none", fontFamily: T.sans,
-              fontSize: isMobile ? 14 : 16, fontWeight: 600,
-              opacity: btnHover ? 0.85 : 1,
-              transition: "opacity 0.25s ease",
+
+          {/* Email + copy */}
+          <div style={{
+            display: "flex", alignItems: "center", flexWrap: "wrap",
+            gap: isMobile ? T.s.sm : T.s.md,
+          }}>
+            <a href={`mailto:${EMAIL}`} style={{
+              fontFamily: T.serif, fontSize: isMobile ? 22 : 32, fontWeight: 400,
+              color: T.text, textDecoration: "none",
+              borderBottom: `1px solid ${T.border}`, paddingBottom: 2,
+              transition: "border-color 0.3s",
             }}
-          >
-            Let's connect →
-          </a>
+              onMouseEnter={(e) => e.currentTarget.style.borderBottomColor = T.text}
+              onMouseLeave={(e) => e.currentTarget.style.borderBottomColor = T.border}
+            >
+              {EMAIL}
+            </a>
+
+          </div>
+
+          {/* LinkedIn */}
+          <div style={{ marginTop: T.s.lg }}>
+            {/* At 14px this link measured 22px tall on a phone, under the 24px
+                minimum for a touch target. The height goes on the anchor; the
+                underline stays on an inner span so it still hugs the text. */}
+            <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" style={{
+              display: "inline-flex", alignItems: "center",
+              minHeight: 44,
+              fontFamily: T.sans, fontSize: 14, fontWeight: 600,
+              color: T.text, textDecoration: "none",
+            }}
+              onMouseEnter={(e) => { e.currentTarget.firstChild.style.borderBottomColor = T.text; }}
+              onMouseLeave={(e) => { e.currentTarget.firstChild.style.borderBottomColor = T.border; }}
+            >
+              <span style={{
+                display: "inline-flex", alignItems: "center", gap: 8,
+                borderBottom: `1px solid ${T.border}`, paddingBottom: 3,
+                transition: "border-color 0.3s",
+              }}>
+                LinkedIn
+                <span aria-hidden="true" style={{ fontSize: 12 }}>↗</span>
+              </span>
+            </a>
+          </div>
         </div>
       </div>
 
@@ -79,19 +108,8 @@ function Footer() {
         position: "relative", zIndex: 1,
       }}>
         <span style={{ fontFamily: T.sans, fontSize: 12, color: T.textFaint }}>
-          {'©'} {new Date().getFullYear()} Benja Juster. Los Angeles, CA.
+          {'©'} {__BUILD_YEAR__} Benja Juster. Los Angeles, CA.
         </span>
-        <a href="https://www.linkedin.com/in/benjajuster/" target="_blank" rel="noopener noreferrer"
-          style={{
-            fontFamily: T.sans, fontSize: 12, color: T.textFaint,
-            letterSpacing: "1.5px", textTransform: "uppercase", textDecoration: "none",
-            transition: "color 0.3s",
-          }}
-          onMouseEnter={(e) => e.currentTarget.style.color = T.text}
-          onMouseLeave={(e) => e.currentTarget.style.color = T.textFaint}
-        >
-          LinkedIn
-        </a>
       </div>
     </footer>
   );
