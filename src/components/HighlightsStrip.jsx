@@ -2,6 +2,7 @@ import React from 'react';
 import { useInView } from '../hooks/useInView';
 import { useIsMobile } from '../hooks/useIsMobile';
 import { T } from '../data/tokens';
+import { press } from '../data/press';
 
 export function HighlightsStrip() {
   const isMobile = useIsMobile();
@@ -13,8 +14,6 @@ export function HighlightsStrip() {
     { stat: "36,000+", label: "Attendees", detail: "Google Cloud Next '25" },
     { stat: "53%", label: "Social Lift", detail: "PepsiCo Sensorium" },
   ];
-
-  const press = ["Vice", "LA Times", "East Bay Times", "SF Magazine", "Laughing Squid", "Medium", "Sightline", "Reddit for Business"];
 
   return (
     <section ref={ref} style={{
@@ -44,22 +43,44 @@ export function HighlightsStrip() {
           ))}
         </div>
 
-        {/* Press mentions */}
+        {/* Press. Two tiers on purpose: outlets whose logo we actually hold sit in
+            the logo row, everything else is named underneath. Mixing real logos and
+            typographic stand-ins in one row reads as unfinished, and the stand-ins
+            end up competing with the mastheads rather than supporting them. */}
         <div style={{
-          maxWidth: 1200, margin: "48px auto 0", textAlign: "center",
+          maxWidth: 1100, margin: "48px auto 0", textAlign: "center",
           opacity: visible ? 1 : 0, transition: "opacity 0.8s ease 0.6s",
         }}>
           <span style={{ fontFamily: T.sans, fontSize: 11, fontWeight: 600, letterSpacing: "3px", textTransform: "uppercase", color: T.textFaint }}>Featured In</span>
+
           <div style={{
-            marginTop: 16, display: "flex", flexWrap: "wrap", justifyContent: "center", alignItems: "center", gap: "8px 0",
+            marginTop: 24, display: "flex", flexWrap: "wrap",
+            justifyContent: "center", alignItems: "center",
+            columnGap: isMobile ? 26 : 44, rowGap: isMobile ? 18 : 26,
           }}>
-            {press.map((p, i) => (
-              <span key={p} style={{ display: "inline-flex", alignItems: "center", gap: 0 }}>
-                <span style={{ fontFamily: T.sans, fontSize: isMobile ? 12 : 14, fontWeight: 600, color: "rgba(33,30,25,0.5)", letterSpacing: "2px", textTransform: "uppercase" }}>{p}</span>
-                {i < press.length - 1 && <span style={{ margin: "0 16px", color: "#D5CFC4", fontSize: 14 }}>|</span>}
-              </span>
+            {press.filter((p) => p.logo).map((p) => (
+              <img
+                key={p.name}
+                src={p.logo}
+                alt={p.name}
+                style={{
+                  height: (p.logoHeight || 18) * (isMobile ? 0.82 : 1),
+                  width: "auto", display: "block", opacity: 0.62,
+                }}
+              />
             ))}
           </div>
+
+          {press.some((p) => !p.logo) && (
+            <p style={{
+              marginTop: isMobile ? 20 : 26, marginBottom: 0,
+              fontFamily: T.sans, fontSize: isMobile ? 11 : 12,
+              letterSpacing: "1.5px", textTransform: "uppercase",
+              color: T.textFaint, lineHeight: 1.9,
+            }}>
+              {press.filter((p) => !p.logo).map((p) => p.name).join("  ·  ")}
+            </p>
+          )}
         </div>
       </div>
     </section>

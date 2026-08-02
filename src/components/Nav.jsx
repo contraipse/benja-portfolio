@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { T } from '../data/tokens';
 import { useIsMobile } from '../hooks/useIsMobile';
 
@@ -17,7 +18,7 @@ export default function Nav() {
 
   return (
     <>
-      <a href="#work" style={{
+      <a href="/#work" style={{
         position: "fixed", top: -100, left: 16, zIndex: 9999,
         padding: "12px 24px", background: T.text, color: T.bg,
         fontFamily: T.sans, fontSize: 14, fontWeight: 600,
@@ -42,7 +43,7 @@ export default function Nav() {
         backdropFilter: "blur(16px)",
         borderBottom: `1px solid ${T.borderLight}`,
       }}>
-        <a href="#" style={{ textDecoration: "none" }}>
+        <Link to="/" aria-label="Benja Juster, home" style={{ textDecoration: "none" }}>
           <span style={{
             fontFamily: T.serif,
             fontSize: isMobile ? 22 : 24,
@@ -51,7 +52,7 @@ export default function Nav() {
           }}>
             Benja Juster
           </span>
-        </a>
+        </Link>
 
         {/* Desktop nav links */}
         {!isMobile && (
@@ -63,7 +64,7 @@ export default function Nav() {
             {navLinks.map((item) => (
               <a
                 key={item}
-                href={item === "Contact" ? "mailto:benjajuster@gmail.com" : `#${item.toLowerCase()}`}
+                href={item === "Contact" ? "mailto:hello@benja.art" : `/#${item.toLowerCase()}`}
                 style={{
                   fontFamily: T.sans,
                   fontSize: 11,
@@ -156,7 +157,7 @@ export default function Nav() {
           {navLinks.map((item, i) => (
             <a
               key={item}
-              href={item === "Contact" ? "mailto:benjajuster@gmail.com" : `#${item.toLowerCase()}`}
+              href={item === "Contact" ? "mailto:hello@benja.art" : `/#${item.toLowerCase()}`}
               onClick={() => setMenuOpen(false)}
               style={{
                 fontFamily: T.serif,

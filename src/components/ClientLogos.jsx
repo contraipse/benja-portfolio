@@ -120,7 +120,7 @@ function ClientLogoItem({ name, visible, isMobile }) {
   return (
     <div style={{
       display: "flex", alignItems: "center", justifyContent: "center",
-      height: 48,
+      height: 64,
       opacity: visible ? 0.55 : 0,
       transition: "opacity 0.3s ease",
       cursor: "default",
@@ -129,9 +129,9 @@ function ClientLogoItem({ name, visible, isMobile }) {
       onMouseLeave={e => { if (visible) e.currentTarget.style.opacity = "0.55"; }}
     >
       <div role="img" aria-label={`${name} logo`} style={{
-        height: logo.h * 0.85,
+        height: logo.h * 1.15,
         display: "flex", alignItems: "center",
-        transform: isMobile ? "scale(0.78)" : "none",
+        transform: isMobile ? "scale(0.82)" : "none",
       }}>
         {logo.svg(T.text)}
       </div>
@@ -155,15 +155,22 @@ export function ClientLogos() {
           opacity: visible ? 1 : 0, transition: "opacity 0.6s ease",
         }}>Trusted By</span>
       </div>
-      {/* Single wrapping row — natural logo widths */}
-      <div style={{
-        display: "flex", flexWrap: "wrap",
-        justifyContent: "center", alignItems: "center",
-        gap: isMobile ? "16px clamp(16px, 5vw, 28px)" : "28px clamp(24px, 3.2vw, 48px)",
-        padding: "28px 12px 0",
-      }}>
-        {clients.map((name) => (
-          <ClientLogoItem key={name} name={name} visible={visible} isMobile={isMobile} />
+      {/* Two deliberate rows rather than one wrapping line. Splitting the list in
+          half keeps both rows a similar length at any width, instead of leaving a
+          short orphan row wherever the wrap happens to fall. */}
+      <div style={{ padding: "28px 12px 0" }}>
+        {[clients.slice(0, Math.ceil(clients.length / 2)),
+          clients.slice(Math.ceil(clients.length / 2))].map((group, gi) => (
+          <div key={gi} style={{
+            display: "flex", flexWrap: "wrap",
+            justifyContent: "center", alignItems: "center",
+            gap: isMobile ? "18px clamp(20px, 6vw, 34px)" : "32px clamp(40px, 5.2vw, 78px)",
+            marginTop: gi === 0 ? 0 : (isMobile ? 24 : 42),
+          }}>
+            {group.map((name) => (
+              <ClientLogoItem key={name} name={name} visible={visible} isMobile={isMobile} />
+            ))}
+          </div>
         ))}
       </div>
     </section>

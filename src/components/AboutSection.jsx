@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useRef, useState, useCallback} from 'react';
 import { useScrollProgress } from '../hooks/useScrollProgress';
 import { useInView } from '../hooks/useInView';
 import { useIsMobile } from '../hooks/useIsMobile';
@@ -15,8 +15,15 @@ export function AboutSection() {
   // Preload wink image to prevent flash on first hover
   React.useEffect(() => {
     const img = new Image();
-    img.src = "img/portrait-wink.jpg";
+    img.src = "/img/portrait-wink.jpg";
   }, []);
+  // Two hooks want this same node: useInView for the reveal, useScrollProgress for
+  // the parallax. Both hand back object refs, so fan the node out to each.
+  const setSectionNode = useCallback((el) => {
+    ref.current = el;
+    sectionRef.current = el;
+  }, [ref]);
+
   const imageY = isMobile ? 0 : (progress - 0.5) * -30;
   const textY = isMobile ? 0 : (progress - 0.5) * 15;
 
@@ -25,7 +32,7 @@ export function AboutSection() {
   const headlineWords2 = ["people"];
 
   return (
-    <section id="about" ref={(el) => { ref(el); sectionRef.current = el; }} style={{
+    <section id="about" ref={setSectionNode} style={{
       padding: isMobile ? "60px 20px" : "clamp(80px, 12vw, 160px) clamp(24px, 5vw, 64px) 80px",
       position: "relative", overflow: "hidden", zIndex: 1,
       minHeight: "auto", display: "flex", alignItems: "center",
@@ -46,7 +53,7 @@ export function AboutSection() {
             position: "relative", maxHeight: "70vh",
           }}>
             <img
-              src={isWinking ? "img/portrait-wink.jpg" : "img/portrait.jpg"}
+              src={isWinking ? "/img/portrait-wink.jpg" : "/img/portrait.jpg"}
               alt="Portrait of Benja Juster, Creative Director and Experience Designer"
               onMouseEnter={() => setIsWinking(true)}
               onMouseLeave={() => setIsWinking(false)}
@@ -110,7 +117,7 @@ export function AboutSection() {
             opacity: visible ? 1 : 0, transform: visible ? "translateY(0)" : "translateY(20px)",
             transition: "all 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.85s",
           }}>
-            Fifteen years leading experiential creative for the world's most ambitious brands. I've managed multidisciplinary teams of 50+ across five continents and budgets exceeding $30M, from large-scale activations to intimate immersive moments that turn complex narratives into human stories. I also serve on the Board of Directors for Take 3 Presents, a nonprofit nurturing creativity through experiential art.
+            Fifteen years of experiential creative at both ends of the scale: volunteer-built art festivals, and flagship conferences for Google and Apple. Creative and production are in constant dialogue, and I work in both. That has meant teams of 50+, five continents and budgets over $30M. I also serve on the Board of Directors for Take 3 Presents, a nonprofit nurturing creativity through experiential art.
           </p>
         </div>
       </div>

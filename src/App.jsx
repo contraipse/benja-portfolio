@@ -1,33 +1,37 @@
-import { useState } from 'react';
-import { ProjectContext } from './context/ProjectContext';
-import { ScrollProgress } from './components/ScrollProgress';
-import Nav from './components/Nav';
-import Hero from './components/Hero';
-import { Marquee } from './components/Marquee';
-import { ClientLogos } from './components/ClientLogos';
-import { FeaturedShowcase } from './components/FeaturedShowcase';
-import { ArchiveList } from './components/ArchiveList';
-import { AboutSection } from './components/AboutSection';
-import { HighlightsStrip } from './components/HighlightsStrip';
+import { Routes, Route } from 'react-router-dom';
+import ScrollToTop from './components/ScrollToTop';
+import Home from './pages/Home';
+import ExperiencePage from './pages/ExperiencePage';
+import NotFound from './pages/NotFound';
 import Footer from './components/Footer';
-import ProjectDetailOverlay from './components/ProjectDetailOverlay';
+import Nav from './components/Nav';
+import { liveExperiences } from './data/experiences';
+
+// Each project is a route rather than a modal, so it has a URL a crawler can
+// reach and the prerender step can render to static HTML.
+const Chrome = ({ children }) => (
+  <>
+    <Nav />
+    {children}
+    <Footer />
+  </>
+);
 
 export default function App() {
-  const [activeProject, setActiveProject] = useState(null);
-
   return (
-    <ProjectContext.Provider value={{ activeProject, setActiveProject }}>
-      <ScrollProgress />
-      <Nav />
-      <Hero />
-      <Marquee />
-      <ClientLogos />
-      <FeaturedShowcase />
-      <ArchiveList />
-      <AboutSection />
-      <HighlightsStrip />
-      <Footer />
-      <ProjectDetailOverlay />
-    </ProjectContext.Provider>
+    <>
+      <ScrollToTop />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        {liveExperiences.map((e) => (
+          <Route
+            key={e.slug}
+            path={e.url}
+            element={<Chrome><ExperiencePage experience={e} /></Chrome>}
+          />
+        ))}
+        <Route path="*" element={<Chrome><NotFound /></Chrome>} />
+      </Routes>
+    </>
   );
 }

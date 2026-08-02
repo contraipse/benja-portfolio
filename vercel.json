@@ -1,6 +1,10 @@
 {
   "cleanUrls": true,
-  "rewrites": [
-    { "source": "/((?!img|favicon|apple-touch-icon|robots|sitemap|dungeon).*)", "destination": "/index.html" }
+  "redirects": [
+    { "source": "/about", "destination": "/#about", "permanent": true },
+    { "source": "/experiences", "destination": "/", "permanent": true },
+    { "source": "/stripe-convergence-2016", "destination": "/experiences/stripe-convergence-2016", "permanent": true },
+    { "source": "/experiences/sundayfunday", "destination": "/", "permanent": true },
+    { "source": "/experiences/alameda-point-partners-whimsy-fest", "destination": "/", "permanent": true }
   ]
 }
