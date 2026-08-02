@@ -131,7 +131,10 @@ function ClientLogoItem({ name, visible, isMobile }) {
       <div role="img" aria-label={`${name} logo`} style={{
         height: logo.h * 1.15,
         display: "flex", alignItems: "center",
-        transform: isMobile ? "scale(0.82)" : "none",
+        // 0.9 rather than 0.82: a half-width grid cell gives more room than the
+        // old free wrap did. The constraint is GoPro, the widest mark, at 123px
+        // against a 128px cell on a 320px phone.
+        transform: isMobile ? "scale(0.9)" : "none",
       }}>
         {logo.svg(T.text)}
       </div>
@@ -142,6 +145,13 @@ function ClientLogoItem({ name, visible, isMobile }) {
 export function ClientLogos() {
   const [ref, visible] = useInView({ threshold: 0.15 });
   const isMobile = useIsMobile();
+  // Column count is driven by real width, not the site-wide mobile flag: that
+  // flag flips at 768, which would put a tablet on two columns and leave huge
+  // gaps. The widest mark (GoPro) is 137px, so four across needs ~700px and six
+  // needs ~1024px. 12 logos divide evenly by 2, 4 and 6, so no tier orphans one.
+  const under700 = useIsMobile(699);
+  const under1024 = useIsMobile(1023);
+  const columns = under700 ? 2 : under1024 ? 4 : 6;
 
   return (
     <section ref={ref} style={{
@@ -155,22 +165,22 @@ export function ClientLogos() {
           opacity: visible ? 1 : 0, transition: "opacity 0.6s ease",
         }}>Trusted By</span>
       </div>
-      {/* Two deliberate rows rather than one wrapping line. Splitting the list in
-          half keeps both rows a similar length at any width, instead of leaving a
-          short orphan row wherever the wrap happens to fall. */}
-      <div style={{ padding: "28px 12px 0" }}>
-        {[clients.slice(0, Math.ceil(clients.length / 2)),
-          clients.slice(Math.ceil(clients.length / 2))].map((group, gi) => (
-          <div key={gi} style={{
-            display: "flex", flexWrap: "wrap",
-            justifyContent: "center", alignItems: "center",
-            gap: isMobile ? "18px clamp(20px, 6vw, 34px)" : "32px clamp(40px, 5.2vw, 78px)",
-            marginTop: gi === 0 ? 0 : (isMobile ? 24 : 42),
-          }}>
-            {group.map((name) => (
-              <ClientLogoItem key={name} name={name} visible={visible} isMobile={isMobile} />
-            ))}
-          </div>
+      {/* A fixed column count, not a wrapping line. Splitting the list into two
+          flex rows only looked even at desktop widths: at 768 each half wrapped
+          and stranded Apple and USC on rows of their own, and at 390 USC sat
+          alone under a row of three. There are 12 logos, so 2, 4 and 6 columns
+          all divide exactly and no width can produce an orphan. */}
+      <div style={{
+        padding: "28px 12px 0",
+        display: "grid",
+        gridTemplateColumns: `repeat(${columns}, 1fr)`,
+        justifyItems: "center",
+        alignItems: "center",
+        columnGap: isMobile ? 20 : "clamp(24px, 4vw, 64px)",
+        rowGap: isMobile ? 26 : 42,
+      }}>
+        {clients.map((name) => (
+          <ClientLogoItem key={name} name={name} visible={visible} isMobile={isMobile} />
         ))}
       </div>
     </section>
