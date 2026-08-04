@@ -27,7 +27,11 @@ export default function App() {
           <Route
             key={e.slug}
             path={e.url}
-            element={<Chrome><ExperiencePage experience={e} /></Chrome>}
+            // The key belongs on the component, not just the Route. Without it
+            // React reconciles one ExperiencePage instance across every project,
+            // so the carousel index survives the navigation and you land on
+            // image 7 of the next project — or on nothing, if it has fewer.
+            element={<Chrome><ExperiencePage key={e.slug} experience={e} /></Chrome>}
           />
         ))}
         <Route path="*" element={<Chrome><NotFound /></Chrome>} />

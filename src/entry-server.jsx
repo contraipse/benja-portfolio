@@ -18,6 +18,13 @@ function headFor(url) {
   const image = e.image ? `${SITE}/${e.image.replace(/^\//, '')}` : `${SITE}/img/hero-next.jpg`;
   const canonical = `${SITE}${e.url}`;
 
+  // The image the carousel actually opens on, which is the page's largest paint.
+  // Not the same as e.image on 13 of the projects, so mirror ExperiencePage's
+  // expression rather than assuming. Preloading it means the browser starts the
+  // fetch from the <head>, instead of waiting to discover it in the body and
+  // queueing it behind the thumbnail strip.
+  const firstMedia = (e.gallery && e.gallery.length) ? e.gallery[0] : e.image;
+
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'CreativeWork',
@@ -35,6 +42,9 @@ function headFor(url) {
   return {
     title: e.metaTitle,
     tags: [
+      ...(firstMedia
+        ? [`<link rel="preload" as="image" href="${esc(firstMedia)}" fetchpriority="high" />`]
+        : []),
       `<meta name="description" content="${esc(e.metaDesc)}" />`,
       `<link rel="canonical" href="${canonical}" />`,
       `<meta property="og:type" content="article" />`,

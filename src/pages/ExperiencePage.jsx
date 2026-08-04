@@ -151,6 +151,7 @@ export default function ExperiencePage({ experience }) {
             src={media[idx]}
             alt={`${p.title}, image ${idx + 1} of ${media.length}`}
             decoding="async"
+            fetchPriority="high"
             style={{
               position: "absolute", inset: 0,
               width: "100%", height: "100%",
@@ -196,6 +197,7 @@ export default function ExperiencePage({ experience }) {
                   alt=""
                   aria-hidden="true"
                   decoding="async"
+                  fetchPriority="low"
                   onError={(e) => {
                     if (e.currentTarget.src !== img) e.currentTarget.src = img;
                   }}
