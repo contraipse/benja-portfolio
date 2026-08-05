@@ -62,10 +62,12 @@ export function ProjectCard({ project, index, variant = "square", compact = fals
             transition: "transform 0.8s cubic-bezier(0.16, 1, 0.3, 1)",
           }}
         />
-        {/* Static bottom gradient */}
+        {/* Static bottom gradient. Base black is the ink, rgba(33,30,25,…) — it
+            used to be rgba(18,15,11,…), a second near-black that read cooler
+            than every other dark in the palette. */}
         <div style={{
           position: "absolute", inset: 0,
-          background: "linear-gradient(to top, rgba(18,15,11,0.62), transparent 38%)",
+          background: "linear-gradient(to top, rgba(33,30,25,0.62), transparent 38%)",
         }} />
         <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, padding: compact ? "12px 14px 10px" : "20px 20px 18px" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}>

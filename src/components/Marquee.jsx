@@ -1,7 +1,7 @@
 import React from 'react';
 import { T } from '../data/tokens';
 
-const disciplines = ["Experiential Strategy", "Creative Leadership", "Brand Experience", "Audience Engagement", "Immersive Design", "Large-Scale Production"];
+const disciplines = ["Creative Direction", "Flagship Events", "Experiential Design", "Brand Activations", "Vendor Management", "Brand Strategy"];
 
 export function Marquee() {
   const doubled = [...disciplines, ...disciplines, ...disciplines, ...disciplines];

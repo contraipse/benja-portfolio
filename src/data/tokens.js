@@ -1,16 +1,22 @@
 // ─── DESIGN TOKENS ─── "Paper" theme.
 // Radius scale intentionally all-zero: square edges site-wide.
+//
+// Palette is seven tones, each with one job. Four near-duplicates were retired
+// in the restyle pass: a second border gray (#EAE5DC), a fourth text gray
+// (#9A948A), a one-off emphasis brown (#4C473F), and a second video-well tone
+// (#EFEAE1). `borderLight` is kept as an alias of `border` so existing imports
+// keep working — both now resolve to the single hairline value.
 export const T = {
   // Colors
-  bg: "#FAF7F2",
-  bgLight: "#F3EFE7",
-  surface: "#EDE8DE",
-  text: "#211E19",
-  textMuted: "#6E6A62",
-  textFaint: "#8F8A80",
-  border: "#DED9D0",
-  borderLight: "#EAE5DC",
-  dot: "#C9C3B8",
+  bg: "#FAF7F2",        // page
+  bgLight: "#F3EFE7",   // subtle raised panel
+  surface: "#EDE8DE",   // image + video placeholder wells
+  text: "#211E19",      // ink: headings, rules, emphasis
+  textMuted: "#6E6A62", // body copy, nav, eyebrow labels
+  textFaint: "#8F8A80", // marquee, stat captions, copyright
+  border: "#DED9D0",    // every hairline and rule
+  borderLight: "#DED9D0", // alias of border — was #EAE5DC
+  dot: "#C9C3B8",       // marquee tick
 
   // Typography
   serif: "'Fraunces', Georgia, serif",
