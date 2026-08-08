@@ -1,4 +1,3 @@
-
 import { T } from '../data/tokens';
 import { useInView } from '../hooks/useInView';
 import { useIsMobile } from '../hooks/useIsMobile';
@@ -19,32 +18,35 @@ function Footer() {
       position: "relative", zIndex: 1,
     }}>
       <div style={{ padding: isMobile ? `0 ${T.mobilePadX}px` : `0 ${T.padX}` }}>
-        {/* Ink rule */}
-        <div style={{
-          width: visible ? 80 : 0, height: 2, background: T.text,
-          marginBottom: T.s.lg,
-          transition: "width 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s",
-        }} />
+        {/* Ink rule + headline on one row. The rule used to sit above the
+            headline at 80x2; it now matches the site-wide treatment — 40x1px to
+            the LEFT of the word with a 12px gap — same as the hero overline,
+            Selected Work and About. Width still animates in from 0. */}
+        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+          <div style={{
+            width: visible ? 40 : 0, height: 1, background: T.text, flexShrink: 0,
+            transition: "width 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s",
+          }} />
 
-        {/* Headline */}
-        <h2 style={{
-          fontFamily: T.serif, fontSize: "clamp(44px, 7vw, 100px)", fontWeight: 300,
-          color: T.text, margin: 0, lineHeight: 1,
-          opacity: visible ? 1 : 0,
-          transform: visible ? "translateY(0)" : "translateY(30px)",
-          transition: "all 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s",
-        }}>
-          Say{" "}
-          <span style={{ display: "inline-block" }}>
-            {["h","e","l","l","o","."].map((ch, i) => (
-              <span key={i} style={{
-                color: T.text,
-                fontStyle: "italic", display: "inline-block",
-                animation: visible ? `lifeWave 2.5s ease-in-out ${i * 0.18}s infinite` : "none",
-              }}>{ch}</span>
-            ))}
-          </span>
-        </h2>
+          <h2 style={{
+            fontFamily: T.serif, fontSize: "clamp(44px, 7vw, 100px)", fontWeight: 300,
+            color: T.text, margin: 0, lineHeight: 1,
+            opacity: visible ? 1 : 0,
+            transform: visible ? "translateY(0)" : "translateY(30px)",
+            transition: "all 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s",
+          }}>
+            Say{" "}
+            <span style={{ display: "inline-block" }}>
+              {["h","e","l","l","o","."].map((ch, i) => (
+                <span key={i} style={{
+                  color: T.text,
+                  fontStyle: "italic", display: "inline-block",
+                  animation: visible ? `lifeWave 2.5s ease-in-out ${i * 0.18}s infinite` : "none",
+                }}>{ch}</span>
+              ))}
+            </span>
+          </h2>
+        </div>
 
         {/* Contact details */}
         <div style={{

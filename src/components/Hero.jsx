@@ -97,78 +97,85 @@ export default function Hero() {
         : `clamp(140px, 18vh, 200px) ${T.padX} clamp(48px, 7vw, 96px)`,
     }}>
 
-      {/* Overline */}
-      <div style={{ ...reveal(0.1), display: "flex", alignItems: "center", gap: 14, marginBottom: isMobile ? 20 : 28 }}>
-        <span style={{ width: 36, height: 1, background: T.text, display: "inline-block" }} />
-        <span style={{
-          fontFamily: T.sans,
-          fontSize: isMobile ? 11 : 13,
-          fontWeight: 500,
-          letterSpacing: isMobile ? "3px" : "5px",
-          textTransform: "uppercase",
-          color: T.textMuted,
-        }}>
-          Experiential Creative Leader
-        </span>
-      </div>
-
-      {/* Display statement */}
-      <h1 style={{
-        ...reveal(0.22),
-        fontFamily: T.serif,
-        fontSize: isMobile ? "clamp(38px, 11vw, 58px)" : "clamp(64px, 8.6vw, 148px)",
-        fontWeight: isMobile ? 400 : 600,
-        lineHeight: isMobile ? 1.08 : 1.02,
-        letterSpacing: "-0.02em",
-        color: T.text,
-        maxWidth: 1500,
-        margin: 0,
-        paddingBottom: isMobile ? 14 : 20,
+      {/* Split: statement left, 16:9 reel right */}
+      <div style={{
+        display: "grid",
+        gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr",
+        gap: isMobile ? 28 : "clamp(32px, 4vw, 64px)",
+        alignItems: "center",
       }}>
-        {isMobile ? (
-          <>I create experiences that turn moments into {kineticWord}.</>
-        ) : (
-          <>I create experiences that<br />turn moments into {kineticWord}.</>
-        )}
-      </h1>
+        {/* min-width: 0 so the nowrap subtitle's min-content can't inflate the
+            left fr track — without it the "even" split renders ~59/41. */}
+        <div style={{ minWidth: 0 }}>
+          {/* Overline — 40x1 rule to the left of the word, 12px gap (site-wide rule treatment) */}
+          <div style={{ ...reveal(0.1), display: "flex", alignItems: "center", gap: 12, marginBottom: isMobile ? 20 : 24 }}>
+            <span style={{ width: 40, height: 1, background: T.text, display: "inline-block", flexShrink: 0 }} />
+            <span style={{
+              fontFamily: T.sans,
+              fontSize: isMobile ? 11 : 13,
+              fontWeight: 500,
+              letterSpacing: isMobile ? "3px" : "5px",
+              textTransform: "uppercase",
+              color: T.textMuted,
+            }}>
+              Experiential Creative Leader
+            </span>
+          </div>
 
-      {/* Range, set as option 8: the connecting words drop back so the two poles
-          carry the line. The tones are deliberately close, a step either side of
-          the muted text colour, so it reads as one sentence with emphasis rather
-          than two different pieces of text. */}
-      <p style={{
-        ...reveal(0.34),
-        fontFamily: T.sans,
-        fontSize: isMobile ? 15 : 19,
-        lineHeight: 1.5,
-        color: "#9A948A",
-        margin: 0,
-        maxWidth: 620,
-        paddingBottom: isMobile ? 32 : 48,
-        borderBottom: `1px solid ${T.border}`,
-      }}>
-        From <span style={{ color: "#4C473F", fontWeight: 500 }}>underground immersive festivals</span>
-        {" "}to <span style={{ color: "#4C473F", fontWeight: 500 }}>flagship conferences</span>.
-      </p>
+          {/* Display statement — stepped down to hold 3 lines in the narrower column */}
+          <h1 style={{
+            ...reveal(0.22),
+            fontFamily: T.serif,
+            fontSize: isMobile ? "clamp(38px, 11vw, 58px)" : "clamp(44px, 4.6vw, 88px)",
+            fontWeight: isMobile ? 400 : 600,
+            lineHeight: isMobile ? 1.08 : 1.04,
+            letterSpacing: "-0.02em",
+            color: T.text,
+            margin: 0,
+          }}>
+            I create experiences that turn moments into {kineticWord}.
+          </h1>
 
-      {/* Showreel — square corners, below the line */}
-      <figure style={{ ...reveal(0.5), margin: 0, paddingTop: isMobile ? 32 : 48 }}>
-        <div style={{
-          position: "relative",
-          overflow: "hidden",
-          aspectRatio: "16/8.2",
-          background: T.surface,
-        }}>
-          <video
-            autoPlay loop muted playsInline preload="auto"
-            aria-label="Showreel of experiential work"
-            poster="/img/hero-poster.jpg"
-            style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
-          >
-            <source src="/img/hero-reel.mp4" type="video/mp4" />
-          </video>
+          {/* Range. The sentence sits on one line wherever the column can hold it
+              (roughly 1100px viewport and up) and wraps below that. Nowrap on the
+              paragraph itself was worse than it looked: at the 15px floor the line
+              is a fixed 457px, so on narrow desktops it overran the column and the
+              section's overflow clipped the tail. The nowrap now lives on the two
+              emphasised phrases, which is the only break we actually care about. */}
+          <p style={{
+            ...reveal(0.34),
+            fontFamily: T.sans,
+            fontSize: isMobile ? 15 : "clamp(15px, 1.35vw, 19px)",
+            lineHeight: 1.5,
+            color: T.textFaint,
+            margin: 0,
+            paddingTop: 24,
+            textWrap: "pretty",
+          }}>
+            From <span style={{ color: T.text, fontWeight: 500, whiteSpace: "nowrap" }}>flagship conferences</span>
+            {" "}to <span style={{ color: T.text, fontWeight: 500, whiteSpace: "nowrap" }}>underground immersive festivals</span>.
+          </p>
         </div>
-      </figure>
+
+        {/* Showreel — square corners, 16:9 held on desktop and 16:10 on mobile */}
+        <figure style={{ ...reveal(0.5), margin: 0 }}>
+          <div style={{
+            position: "relative",
+            overflow: "hidden",
+            aspectRatio: isMobile ? "16/10" : "16/9",
+            background: T.surface,
+          }}>
+            <video
+              autoPlay loop muted playsInline preload="auto"
+              aria-label="Showreel of experiential work"
+              poster="/img/hero-poster.jpg"
+              style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+            >
+              <source src="/img/hero-reel.mp4" type="video/mp4" />
+            </video>
+          </div>
+        </figure>
+      </div>
 
     </section>
   );

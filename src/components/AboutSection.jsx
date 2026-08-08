@@ -28,8 +28,8 @@ export function AboutSection() {
   const textY = isMobile ? 0 : (progress - 0.5) * 15;
 
   // Split headline into words for staggered reveal
-  const headlineWords1 = ["I", "build", "experiences"];
-  const headlineWords2 = ["people"];
+  const headlineWords1 = ["I", "make", "meaning"];
+  const headlineWords2 = ["you", "can"];
 
   return (
     <section id="about" ref={setSectionNode} style={{
@@ -72,7 +72,7 @@ export function AboutSection() {
           {/* Label with animated ink rule */}
           <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 20 }}>
             <div style={{
-              height: 1, width: 40, background: T.text,
+              height: 1, width: 40, background: T.text, flexShrink: 0,
               transformOrigin: "left", transform: visible ? undefined : "scaleX(0)",
               animation: visible ? "accentWipe 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both" : "none",
             }} />
@@ -106,7 +106,7 @@ export function AboutSection() {
                 display: "inline-block", fontStyle: "italic", color: T.text,
                 animation: visible ? `splitReveal 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.75s both` : "none",
                 opacity: visible ? undefined : 0,
-              }}>remember.</span>
+              }}>walk into.</span>
             </span>
           </h2>
 
@@ -117,7 +117,7 @@ export function AboutSection() {
             opacity: visible ? 1 : 0, transform: visible ? "translateY(0)" : "translateY(20px)",
             transition: "all 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.85s",
           }}>
-            Fifteen years of experiential creative at both ends of the scale: volunteer-built art festivals, and flagship conferences for Google and Apple. Creative and production are in constant dialogue, and I work in both. That has meant teams of 50+, five continents and budgets over $30M. I also serve on the Board of Directors for Take 3 Presents, a nonprofit nurturing creativity through experiential art.
+            Fifteen years of leading experiential creative, from flagship conferences for Google and Apple to volunteer-built art festivals. I design for the sweet spot between big swings and bigger wins, creating mind-blowing experiences that drive value. Getting there has meant teams of 50+, five continents, and budgets over $30M. I also serve on the Board of Directors for Take 3 Presents, a nonprofit nurturing creativity through experiential art.
           </p>
         </div>
       </div>
