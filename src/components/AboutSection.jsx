@@ -28,8 +28,7 @@ export function AboutSection() {
   const textY = isMobile ? 0 : (progress - 0.5) * 15;
 
   // Split headline into words for staggered reveal
-  const headlineWords1 = ["I", "make", "meaning"];
-  const headlineWords2 = ["you", "can"];
+  const headlineWords1 = ["I", "make", "big", "swings"];
 
   return (
     <section id="about" ref={setSectionNode} style={{
@@ -95,18 +94,11 @@ export function AboutSection() {
               ))}
             </span>
             <span style={{ display: "block", overflow: "hidden" }}>
-              {headlineWords2.map((word, i) => (
-                <span key={i} style={{
-                  display: "inline-block", marginRight: "0.25em",
-                  animation: visible ? `splitReveal 0.7s cubic-bezier(0.16, 1, 0.3, 1) ${0.65 + i * 0.08}s both` : "none",
-                  opacity: visible ? undefined : 0,
-                }}>{word}</span>
-              ))}
               <span style={{
                 display: "inline-block", fontStyle: "italic", color: T.text,
                 animation: visible ? `splitReveal 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.75s both` : "none",
                 opacity: visible ? undefined : 0,
-              }}>walk into.</span>
+              }}>pay off.</span>
             </span>
           </h2>
 
