@@ -28,7 +28,7 @@ export function AboutSection() {
   const textY = isMobile ? 0 : (progress - 0.5) * 15;
 
   // Split headline into words for staggered reveal
-  const headlineWords1 = ["I", "make", "big", "swings"];
+  const headlineWords1 = ["I", "translate", "complex", "ideas"];
 
   return (
     <section id="about" ref={setSectionNode} style={{
@@ -98,7 +98,7 @@ export function AboutSection() {
                 display: "inline-block", fontStyle: "italic", color: T.text,
                 animation: visible ? `splitReveal 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.75s both` : "none",
                 opacity: visible ? undefined : 0,
-              }}>pay off.</span>
+              }}>into human stories.</span>
             </span>
           </h2>
 
