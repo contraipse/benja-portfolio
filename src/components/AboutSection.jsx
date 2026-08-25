@@ -84,7 +84,7 @@ export function AboutSection() {
 
           {/* Headline with word-by-word split reveal */}
           <h2 style={{ fontFamily: T.serif, fontSize: isMobile ? "clamp(28px, 8vw, 40px)" : "clamp(36px, 4.5vw, 64px)", fontWeight: 300, color: T.text, lineHeight: 1.15, overflow: "hidden" }}>
-            <span style={{ display: "block", overflow: "hidden" }}>
+            <span style={{ display: "block", overflow: "hidden", textWrap: "balance" }}>
               {headlineWords1.map((word, i) => (
                 <span key={i} style={{
                   display: "inline-block", marginRight: "0.25em",
