@@ -13,14 +13,9 @@ export function FeaturedShowcase() {
         padding: pad, marginBottom: isMobile ? 28 : "clamp(40px, 5vh, 60px)",
         display: "flex", justifyContent: "space-between", alignItems: "flex-end",
       }}>
-        {/* Rule sits to the LEFT of the word, 40x1px with a 12px gap — the same
-            treatment as the hero overline, About and the footer headline. */}
-        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-          <span style={{ width: 40, height: 1, background: T.text, display: "inline-block", flexShrink: 0 }} />
-          <h2 style={{ fontFamily: T.serif, fontSize: isMobile ? 32 : "clamp(40px, 5vw, 72px)", fontWeight: 300, color: T.text, margin: 0, lineHeight: 1 }}>
-            Selected Work
-          </h2>
-        </div>
+        <h2 style={{ fontFamily: T.serif, fontSize: isMobile ? 32 : "clamp(40px, 5vw, 72px)", fontWeight: 300, color: T.text, margin: 0, lineHeight: 1 }}>
+          Selected Work
+        </h2>
       </div>
       <div style={{ padding: pad, display: "flex", flexDirection: "column", gap }}>
         <ProjectCard project={featured[0]} index={0} variant={isMobile ? "square" : "hero"} />

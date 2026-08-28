@@ -68,20 +68,6 @@ export function AboutSection() {
 
         {/* Text side — staggered reveal */}
         <div style={{ transform: `translateY(${textY}px)` }}>
-          {/* Label with animated ink rule */}
-          <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 20 }}>
-            <div style={{
-              height: 1, width: 40, background: T.text, flexShrink: 0,
-              transformOrigin: "left", transform: visible ? undefined : "scaleX(0)",
-              animation: visible ? "accentWipe 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both" : "none",
-            }} />
-            <span style={{
-              fontFamily: T.sans, fontSize: 11, fontWeight: 600, color: T.textMuted,
-              letterSpacing: "3px", textTransform: "uppercase",
-              opacity: visible ? 1 : 0, transition: "opacity 0.5s ease 0.5s",
-            }}>About</span>
-          </div>
-
           {/* Headline with word-by-word split reveal */}
           <h2 style={{ fontFamily: T.serif, fontSize: isMobile ? "clamp(28px, 8vw, 40px)" : "clamp(36px, 4.5vw, 64px)", fontWeight: 300, color: T.text, lineHeight: 1.15, overflow: "hidden" }}>
             <span style={{ display: "block", overflow: "hidden", textWrap: "balance" }}>

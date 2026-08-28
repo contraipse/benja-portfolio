@@ -29,10 +29,6 @@ button:focus-visible, a:focus-visible, [role="button"]:focus-visible { outline: 
   0% { clip-path: inset(0 100% 0 0); }
   100% { clip-path: inset(0 0 0 0); }
 }
-@keyframes accentWipe {
-  0% { transform: scaleX(0); }
-  100% { transform: scaleX(1); }
-}
 @keyframes splitReveal {
   0% { opacity: 0; transform: translateY(100%); }
   100% { opacity: 1; transform: translateY(0); }
