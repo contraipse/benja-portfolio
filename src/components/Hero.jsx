@@ -113,7 +113,7 @@ export default function Hero() {
               fontFamily: T.sans,
               fontSize: isMobile ? 11 : 13,
               fontWeight: 500,
-              letterSpacing: isMobile ? "3px" : "5px",
+              letterSpacing: T.track,
               textTransform: "uppercase",
               color: T.textMuted,
             }}>

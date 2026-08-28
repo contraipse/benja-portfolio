@@ -22,6 +22,13 @@ export const T = {
   serif: "'Fraunces', Georgia, serif",
   sans: "'Space Grotesk', 'Inter', system-ui, sans-serif",
 
+  // Uppercase tracking. One ratio for every letterspaced label on the site.
+  // Was five px values across eight elements (1.5px to 5px), which at their
+  // different sizes worked out to a 3x optical spread — 0.125em on the
+  // highlights caption against 0.385em on the hero overline. In em so it
+  // holds at any size; every new label should use this rather than a number.
+  track: "0.18em",
+
   // Border Radius Scale
   r: { sm: 0, md: 0, lg: 0, xl: 0, full: 0 },
 

@@ -90,7 +90,7 @@ export default function ExperiencePage({ experience }) {
 
   const label = (s) => (
     <span style={{
-      fontFamily: T.sans, fontSize: 10, fontWeight: 600, letterSpacing: "2px",
+      fontFamily: T.sans, fontSize: 10, fontWeight: 600, letterSpacing: T.track,
       textTransform: "uppercase", color: T.textFaint, display: "block", marginBottom: 4,
     }}>{s}</span>
   );
@@ -98,7 +98,7 @@ export default function ExperiencePage({ experience }) {
   const Section = ({ heading, children }) => (
     <section style={{ marginTop: T.s.xl }}>
       <h2 style={{
-        fontFamily: T.sans, fontSize: 11, fontWeight: 600, letterSpacing: "2.5px",
+        fontFamily: T.sans, fontSize: 11, fontWeight: 600, letterSpacing: T.track,
         textTransform: "uppercase", color: T.textFaint, margin: "0 0 10px",
       }}>{heading}</h2>
       <p style={{
@@ -114,7 +114,7 @@ export default function ExperiencePage({ experience }) {
       padding: isMobile ? `88px ${T.mobilePadX}px 60px` : `120px ${T.padX} 80px`,
     }}>
       <Link to="/" style={{
-        fontFamily: T.sans, fontSize: 12, letterSpacing: "1.5px", textTransform: "uppercase",
+        fontFamily: T.sans, fontSize: 12, letterSpacing: T.track, textTransform: "uppercase",
         color: T.textMuted, textDecoration: "none",
         display: "inline-flex", alignItems: "center", gap: 8, marginBottom: T.s.xl,
       }}>
@@ -243,7 +243,7 @@ export default function ExperiencePage({ experience }) {
                 display: "block",
               }}>{st.stat}</span>
               <span style={{
-                fontFamily: T.sans, fontSize: 10, fontWeight: 600, letterSpacing: "2px",
+                fontFamily: T.sans, fontSize: 10, fontWeight: 600, letterSpacing: T.track,
                 textTransform: "uppercase", color: T.textFaint,
                 display: "block", marginTop: 6,
               }}>{st.label}</span>
@@ -256,7 +256,7 @@ export default function ExperiencePage({ experience }) {
       {creditPairs.length > 0 && (
         <section style={{ marginTop: T.s.xxl }}>
           <h2 style={{
-            fontFamily: T.sans, fontSize: 11, fontWeight: 600, letterSpacing: "2.5px",
+            fontFamily: T.sans, fontSize: 11, fontWeight: 600, letterSpacing: T.track,
             textTransform: "uppercase", color: T.textFaint, margin: "0 0 16px",
           }}>Credits</h2>
           <dl style={{
@@ -267,7 +267,7 @@ export default function ExperiencePage({ experience }) {
             {creditPairs.map(([role, who]) => (
               <div key={role + who} style={{ display: "contents" }}>
                 <dt style={{
-                  fontFamily: T.sans, fontSize: 10, fontWeight: 600, letterSpacing: "1.5px",
+                  fontFamily: T.sans, fontSize: 10, fontWeight: 600, letterSpacing: T.track,
                   textTransform: "uppercase", color: T.textFaint,
                   paddingTop: isMobile ? 0 : 3,
                 }}>{role}</dt>

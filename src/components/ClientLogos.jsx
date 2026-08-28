@@ -161,7 +161,7 @@ export function ClientLogos() {
       <div style={{ textAlign: "center", marginBottom: isMobile ? 20 : 36 }}>
         <span style={{
           fontFamily: T.sans, fontSize: 10, fontWeight: 600, color: T.textFaint,
-          letterSpacing: "3px", textTransform: "uppercase",
+          letterSpacing: T.track, textTransform: "uppercase",
           opacity: visible ? 1 : 0, transition: "opacity 0.6s ease",
         }}>Trusted By</span>
       </div>

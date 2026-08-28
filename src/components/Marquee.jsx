@@ -16,7 +16,7 @@ export function Marquee() {
           <div key={i} style={{ display: "flex", alignItems: "center", gap: 56 }}>
             <span style={{
               fontFamily: T.sans, fontSize: "clamp(12px, 1vw, 14px)", fontWeight: 500,
-              color: T.textFaint, whiteSpace: "nowrap", textTransform: "uppercase", letterSpacing: "3px",
+              color: T.textFaint, whiteSpace: "nowrap", textTransform: "uppercase", letterSpacing: T.track,
             }}>{item}</span>
             <div style={{ width: 4, height: 4, borderRadius: "50%", background: T.dot, flexShrink: 0 }} />
           </div>

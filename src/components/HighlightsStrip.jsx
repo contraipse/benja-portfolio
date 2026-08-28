@@ -51,7 +51,7 @@ export function HighlightsStrip() {
           maxWidth: 1100, margin: "48px auto 0", textAlign: "center",
           opacity: visible ? 1 : 0, transition: "opacity 0.8s ease 0.6s",
         }}>
-          <span style={{ fontFamily: T.sans, fontSize: 11, fontWeight: 600, letterSpacing: "3px", textTransform: "uppercase", color: T.textFaint }}>Featured In</span>
+          <span style={{ fontFamily: T.sans, fontSize: 11, fontWeight: 600, letterSpacing: T.track, textTransform: "uppercase", color: T.textFaint }}>Featured In</span>
 
           {/* Wrapping these by width left a ragged 4/3/1 on a phone, with one logo
               stranded on its own row. There are eight, so a fixed two-column grid
@@ -97,7 +97,7 @@ export function HighlightsStrip() {
             <p style={{
               marginTop: isMobile ? 20 : 26, marginBottom: 0,
               fontFamily: T.sans, fontSize: isMobile ? 11 : 12,
-              letterSpacing: "1.5px", textTransform: "uppercase",
+              letterSpacing: T.track, textTransform: "uppercase",
               color: T.textFaint, lineHeight: 1.9,
             }}>
               {press.filter((p) => !p.logo).map((p) => p.name).join("  ·  ")}
