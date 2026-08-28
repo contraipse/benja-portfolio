@@ -35,6 +35,13 @@ export const T = {
   // rather than loose. Everything else uses track.
   trackWide: "0.22em",
 
+  // Tinted band padding. Both bands (Trusted By, and the stats + press strip)
+  // pull from here so the pattern stays one thing. Asymmetric on purpose: what
+  // sits at the top of a band is a small faint label or a row of headings, and
+  // neither fills the space it occupies, so equal padding reads top-heavy.
+  bandPadTop: "clamp(36px, 4.5vw, 52px)",
+  bandPadBottom: "clamp(48px, 7vw, 80px)",
+
   // Border Radius Scale
   r: { sm: 0, md: 0, lg: 0, xl: 0, full: 0 },
 

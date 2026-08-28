@@ -24,7 +24,9 @@ export function HighlightsStrip() {
       background: T.bgLight,
       borderTop: `1px solid ${T.border}`,
       borderBottom: `1px solid ${T.border}`,
-      padding: isMobile ? "60px 24px" : "80px 60px",
+      padding: isMobile
+        ? "44px 24px 60px"
+        : `${T.bandPadTop} 60px ${T.bandPadBottom}`,
       position: "relative", overflow: "hidden",
     }}>
       {/* Highlights grid */}

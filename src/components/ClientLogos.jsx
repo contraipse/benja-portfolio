@@ -164,14 +164,14 @@ export function ClientLogos() {
       background: T.bgLight,
       borderTop: `1px solid ${T.border}`,
       borderBottom: `1px solid ${T.border}`,
-      /* Vertical padding is deliberately asymmetric. Measured symmetric, the
-         band read top-heavy: the label is 13px of faint type, so it does not
-         fill the space it occupies, and the eye saw 163px of emptiness above
-         the first logo against 81px below the last. Less padding above, and a
-         tighter drop from label to grid, brings the two closer to matching. */
+      /* Vertical padding is asymmetric and shared with the other band via
+         tokens. Measured symmetric, this one read top-heavy: the label is 13px
+         of faint type, so it does not fill the space it occupies, and the eye
+         saw 163px of emptiness above the first logo against 81px below the
+         last. */
       padding: isMobile
         ? "36px 20px 48px"
-        : "clamp(36px, 4.5vw, 52px) clamp(24px, 5vw, 64px) clamp(48px, 7vw, 80px)",
+        : `${T.bandPadTop} clamp(24px, 5vw, 64px) ${T.bandPadBottom}`,
       position: "relative", zIndex: 1,
     }}>
       <div style={{ textAlign: "center", marginBottom: isMobile ? 14 : 22 }}>
