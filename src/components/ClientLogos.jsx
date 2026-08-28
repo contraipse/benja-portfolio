@@ -164,13 +164,20 @@ export function ClientLogos() {
       background: T.bgLight,
       borderTop: `1px solid ${T.border}`,
       borderBottom: `1px solid ${T.border}`,
-      padding: isMobile ? "48px 20px" : "clamp(48px, 7vw, 80px) clamp(24px, 5vw, 64px)",
+      /* Vertical padding is deliberately asymmetric. Measured symmetric, the
+         band read top-heavy: the label is 13px of faint type, so it does not
+         fill the space it occupies, and the eye saw 163px of emptiness above
+         the first logo against 81px below the last. Less padding above, and a
+         tighter drop from label to grid, brings the two closer to matching. */
+      padding: isMobile
+        ? "36px 20px 48px"
+        : "clamp(36px, 4.5vw, 52px) clamp(24px, 5vw, 64px) clamp(48px, 7vw, 80px)",
       position: "relative", zIndex: 1,
     }}>
-      <div style={{ textAlign: "center", marginBottom: isMobile ? 20 : 36 }}>
+      <div style={{ textAlign: "center", marginBottom: isMobile ? 14 : 22 }}>
         <span style={{
           fontFamily: T.sans, fontSize: 10, fontWeight: 600, color: T.textFaint,
-          letterSpacing: T.track, textTransform: "uppercase",
+          letterSpacing: T.trackWide, textTransform: "uppercase",
           opacity: visible ? 1 : 0, transition: "opacity 0.6s ease",
         }}>Trusted By</span>
       </div>
@@ -180,7 +187,7 @@ export function ClientLogos() {
           alone under a row of three. There are 12 logos, so 2, 4 and 6 columns
           all divide exactly and no width can produce an orphan. */}
       <div style={{
-        padding: "28px 12px 0",
+        padding: "18px 12px 0",
         display: "grid",
         gridTemplateColumns: `repeat(${columns}, 1fr)`,
         justifyItems: "center",

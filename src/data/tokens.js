@@ -29,6 +29,12 @@ export const T = {
   // holds at any size; every new label should use this rather than a number.
   track: "0.18em",
 
+  // The one exception, and only for the two band labels. Trusted By and
+  // Featured In are the smallest type on the site and each sits alone in a
+  // band above a row of logos, where a little extra air reads as deliberate
+  // rather than loose. Everything else uses track.
+  trackWide: "0.22em",
+
   // Border Radius Scale
   r: { sm: 0, md: 0, lg: 0, xl: 0, full: 0 },
 
