@@ -69,7 +69,7 @@ export default function Nav() {
                   fontFamily: T.sans,
                   fontSize: 11,
                   fontWeight: 500,
-                  letterSpacing: "1.5px",
+                  letterSpacing: T.track,
                   color: T.textMuted,
                   textDecoration: "none",
                   textTransform: "uppercase",

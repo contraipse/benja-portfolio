@@ -107,14 +107,13 @@ export default function Hero() {
         {/* min-width: 0 so the nowrap subtitle's min-content can't inflate the
             left fr track — without it the "even" split renders ~59/41. */}
         <div style={{ minWidth: 0 }}>
-          {/* Overline — 40x1 rule to the left of the word, 12px gap (site-wide rule treatment) */}
-          <div style={{ ...reveal(0.1), display: "flex", alignItems: "center", gap: 12, marginBottom: isMobile ? 20 : 24 }}>
-            <span style={{ width: 40, height: 1, background: T.text, display: "inline-block", flexShrink: 0 }} />
+          {/* Overline — no rule; the label carries itself. */}
+          <div style={{ ...reveal(0.1), marginBottom: isMobile ? 20 : 24 }}>
             <span style={{
               fontFamily: T.sans,
               fontSize: isMobile ? 11 : 13,
               fontWeight: 500,
-              letterSpacing: isMobile ? "3px" : "5px",
+              letterSpacing: T.track,
               textTransform: "uppercase",
               color: T.textMuted,
             }}>

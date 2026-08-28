@@ -155,13 +155,27 @@ export function ClientLogos() {
 
   return (
     <section ref={ref} style={{
-      padding: isMobile ? "0 20px 48px" : "0 clamp(24px, 5vw, 64px) clamp(48px, 7vw, 96px)",
+      /* Lower half of the tinted band the marquee opens, which is why there is
+         no rule on top — the block's upper edge belongs to the marquee. The
+         logos used to sit on the page ground with only whitespace between them
+         and Selected Work, so the headline read as a caption for them rather
+         than the start of a section.
+
+         The top value is the internal gap from the marquee down to the label,
+         not a band edge; the bottom is the shared token. Asymmetric on purpose:
+         the label is 13px of faint type and does not fill the space it
+         occupies, so equal padding reads top-heavy. */
+      background: T.bgLight,
+      borderBottom: `1px solid ${T.border}`,
+      padding: isMobile
+        ? "36px 20px 48px"
+        : `clamp(36px, 4.5vw, 48px) clamp(24px, 5vw, 64px) ${T.bandPadBottom}`,
       position: "relative", zIndex: 1,
     }}>
-      <div style={{ textAlign: "center", marginBottom: isMobile ? 20 : 36 }}>
+      <div style={{ textAlign: "center", marginBottom: isMobile ? 14 : 22 }}>
         <span style={{
           fontFamily: T.sans, fontSize: 10, fontWeight: 600, color: T.textFaint,
-          letterSpacing: "3px", textTransform: "uppercase",
+          letterSpacing: T.trackWide, textTransform: "uppercase",
           opacity: visible ? 1 : 0, transition: "opacity 0.6s ease",
         }}>Trusted By</span>
       </div>
@@ -171,7 +185,7 @@ export function ClientLogos() {
           alone under a row of three. There are 12 logos, so 2, 4 and 6 columns
           all divide exactly and no width can produce an orphan. */}
       <div style={{
-        padding: "28px 12px 0",
+        padding: "18px 12px 0",
         display: "grid",
         gridTemplateColumns: `repeat(${columns}, 1fr)`,
         justifyItems: "center",

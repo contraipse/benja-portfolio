@@ -74,7 +74,7 @@ export function ProjectCard({ project, index, variant = "square", compact = fals
             <div>
               <span style={{
                 fontFamily: T.sans, fontSize: compact ? 9 : 11, color: "rgba(255,255,255,0.75)",
-                letterSpacing: "1.5px", textTransform: "uppercase",
+                letterSpacing: T.track, textTransform: "uppercase",
                 display: "block", marginBottom: 6,
               }}>{project.year}</span>
               <h3 style={{

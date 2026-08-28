@@ -8,19 +8,20 @@ export function FeaturedShowcase() {
   const gap = isMobile ? 12 : "clamp(10px, 1.2vw, 16px)";
   const pad = isMobile ? "0 16px" : "0 clamp(24px, 5vw, 64px)";
   return (
-    <section id="work" style={{ position: "relative", zIndex: 1 }}>
+    /* Space above the headline is deliberately several times the space below
+       it. When the two were equal (measured 101px and 105px) the headline bound
+       to neither neighbour and read as a caption for the logo band above. */
+    <section id="work" style={{
+      paddingTop: isMobile ? 56 : "clamp(64px, 7vw, 96px)",
+      position: "relative", zIndex: 1,
+    }}>
       <div style={{
-        padding: pad, marginBottom: isMobile ? 28 : "clamp(40px, 5vh, 60px)",
+        padding: pad, marginBottom: isMobile ? 16 : 24,
         display: "flex", justifyContent: "space-between", alignItems: "flex-end",
       }}>
-        {/* Rule sits to the LEFT of the word, 40x1px with a 12px gap — the same
-            treatment as the hero overline, About and the footer headline. */}
-        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-          <span style={{ width: 40, height: 1, background: T.text, display: "inline-block", flexShrink: 0 }} />
-          <h2 style={{ fontFamily: T.serif, fontSize: isMobile ? 32 : "clamp(40px, 5vw, 72px)", fontWeight: 300, color: T.text, margin: 0, lineHeight: 1 }}>
-            Selected Work
-          </h2>
-        </div>
+        <h2 style={{ fontFamily: T.serif, fontSize: isMobile ? 32 : "clamp(40px, 5vw, 72px)", fontWeight: 300, color: T.text, margin: 0, lineHeight: 1 }}>
+          Selected Work
+        </h2>
       </div>
       <div style={{ padding: pad, display: "flex", flexDirection: "column", gap }}>
         <ProjectCard project={featured[0]} index={0} variant={isMobile ? "square" : "hero"} />

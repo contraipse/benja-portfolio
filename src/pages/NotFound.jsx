@@ -32,7 +32,7 @@ export default function NotFound() {
       padding: isMobile ? `120px ${T.mobilePadX}px 80px` : `180px ${T.padX} 120px`,
     }}>
       <p style={{
-        fontFamily: T.sans, fontSize: 11, fontWeight: 600, letterSpacing: '2.5px',
+        fontFamily: T.sans, fontSize: 11, fontWeight: 600, letterSpacing: T.track,
         textTransform: 'uppercase', color: T.textFaint, margin: '0 0 16px',
       }}>404</p>
 

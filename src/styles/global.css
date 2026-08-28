@@ -1,5 +1,13 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
-html { background: #FAF7F2; color: #211E19; }
+html {
+  background: #FAF7F2;
+  color: #211E19;
+  /* Fraunces SOFT axis: softens the terminals so the display serif reads
+     as ink on paper. Inherited rather than set per component; Space
+     Grotesk has no SOFT axis, so the declaration is ignored there.
+     opsz is deliberately left out so font-optical-sizing stays auto. */
+  font-variation-settings: "SOFT" 45;
+}
 body { background: #FAF7F2; overflow-x: hidden; color: #211E19; overscroll-behavior-y: none; }
 ::selection { background: rgba(33,30,25,0.14); color: #211E19; }
 :focus-visible { outline: 2px solid rgba(33,30,25,0.6); outline-offset: 2px; }
@@ -28,10 +36,6 @@ button:focus-visible, a:focus-visible, [role="button"]:focus-visible { outline: 
 @keyframes clipRevealLeft {
   0% { clip-path: inset(0 100% 0 0); }
   100% { clip-path: inset(0 0 0 0); }
-}
-@keyframes accentWipe {
-  0% { transform: scaleX(0); }
-  100% { transform: scaleX(1); }
 }
 @keyframes splitReveal {
   0% { opacity: 0; transform: translateY(100%); }

@@ -22,6 +22,26 @@ export const T = {
   serif: "'Fraunces', Georgia, serif",
   sans: "'Space Grotesk', 'Inter', system-ui, sans-serif",
 
+  // Uppercase tracking. One ratio for every letterspaced label on the site.
+  // Was five px values across eight elements (1.5px to 5px), which at their
+  // different sizes worked out to a 3x optical spread — 0.125em on the
+  // highlights caption against 0.385em on the hero overline. In em so it
+  // holds at any size; every new label should use this rather than a number.
+  track: "0.18em",
+
+  // The one exception, and only for the two band labels. Trusted By and
+  // Featured In are the smallest type on the site and each sits alone in a
+  // band above a row of logos, where a little extra air reads as deliberate
+  // rather than loose. Everything else uses track.
+  trackWide: "0.22em",
+
+  // Tinted band padding. Both bands (Trusted By, and the stats + press strip)
+  // pull from here so the pattern stays one thing. Asymmetric on purpose: what
+  // sits at the top of a band is a small faint label or a row of headings, and
+  // neither fills the space it occupies, so equal padding reads top-heavy.
+  bandPadTop: "clamp(36px, 4.5vw, 52px)",
+  bandPadBottom: "clamp(48px, 7vw, 80px)",
+
   // Border Radius Scale
   r: { sm: 0, md: 0, lg: 0, xl: 0, full: 0 },
 
