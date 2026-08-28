@@ -155,7 +155,16 @@ export function ClientLogos() {
 
   return (
     <section ref={ref} style={{
-      padding: isMobile ? "0 20px 48px" : "0 clamp(24px, 5vw, 64px) clamp(48px, 7vw, 96px)",
+      /* Tinted band. The logos used to sit on the page ground with only
+         whitespace between them and Selected Work, which read as one
+         continuous field — the headline looked like a caption for the logos
+         rather than the start of a new section. Own ground plus hairlines
+         makes it a discrete block. Vertical padding is symmetric now that the
+         band has edges of its own to hold. */
+      background: T.bgLight,
+      borderTop: `1px solid ${T.border}`,
+      borderBottom: `1px solid ${T.border}`,
+      padding: isMobile ? "48px 20px" : "clamp(48px, 7vw, 80px) clamp(24px, 5vw, 64px)",
       position: "relative", zIndex: 1,
     }}>
       <div style={{ textAlign: "center", marginBottom: isMobile ? 20 : 36 }}>
