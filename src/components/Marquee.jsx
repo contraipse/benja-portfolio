@@ -6,10 +6,19 @@ const disciplines = ["Creative Direction", "Flagship Events", "Experiential Desi
 export function Marquee() {
   const doubled = [...disciplines, ...disciplines, ...disciplines, ...disciplines];
   return (
+    /* The marquee is the top of the tinted band, not a strip of its own. It
+       used to carry a rule above and below, with 96px of empty page between its
+       lower rule and the Trusted By band's upper one — three hairlines in
+       quick succession, two of them fencing nothing. Sharing the band's ground
+       leaves one line at the top of the block and one at the bottom, and gives
+       the disciplines a reason to sit here: they read as a heading over the
+       clients underneath. */
     <div style={{
-      overflow: "hidden", padding: "28px 0",
-      borderTop: `1px solid ${T.borderLight}`, borderBottom: `1px solid ${T.borderLight}`,
-      margin: "0 0 clamp(48px, 7vw, 96px)", position: "relative", zIndex: 1,
+      overflow: "hidden",
+      padding: `${T.bandPadTop} 0 0`,
+      background: T.bgLight,
+      borderTop: `1px solid ${T.border}`,
+      margin: 0, position: "relative", zIndex: 1,
     }}>
       <div style={{ display: "flex", gap: 56, animation: "marquee 40s linear infinite", width: "max-content" }}>
         {doubled.map((item, i) => (

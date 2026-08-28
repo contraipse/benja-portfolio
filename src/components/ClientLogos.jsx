@@ -155,23 +155,21 @@ export function ClientLogos() {
 
   return (
     <section ref={ref} style={{
-      /* Tinted band. The logos used to sit on the page ground with only
-         whitespace between them and Selected Work, which read as one
-         continuous field — the headline looked like a caption for the logos
-         rather than the start of a new section. Own ground plus hairlines
-         makes it a discrete block. Vertical padding is symmetric now that the
-         band has edges of its own to hold. */
+      /* Lower half of the tinted band the marquee opens, which is why there is
+         no rule on top — the block's upper edge belongs to the marquee. The
+         logos used to sit on the page ground with only whitespace between them
+         and Selected Work, so the headline read as a caption for them rather
+         than the start of a section.
+
+         The top value is the internal gap from the marquee down to the label,
+         not a band edge; the bottom is the shared token. Asymmetric on purpose:
+         the label is 13px of faint type and does not fill the space it
+         occupies, so equal padding reads top-heavy. */
       background: T.bgLight,
-      borderTop: `1px solid ${T.border}`,
       borderBottom: `1px solid ${T.border}`,
-      /* Vertical padding is asymmetric and shared with the other band via
-         tokens. Measured symmetric, this one read top-heavy: the label is 13px
-         of faint type, so it does not fill the space it occupies, and the eye
-         saw 163px of emptiness above the first logo against 81px below the
-         last. */
       padding: isMobile
         ? "36px 20px 48px"
-        : `${T.bandPadTop} clamp(24px, 5vw, 64px) ${T.bandPadBottom}`,
+        : `clamp(36px, 4.5vw, 48px) clamp(24px, 5vw, 64px) ${T.bandPadBottom}`,
       position: "relative", zIndex: 1,
     }}>
       <div style={{ textAlign: "center", marginBottom: isMobile ? 14 : 22 }}>
