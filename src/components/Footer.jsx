@@ -12,7 +12,7 @@ function Footer() {
 
 
   return (
-    <footer ref={footerRef} style={{
+    <footer ref={footerRef} id="contact" style={{
       paddingTop: isMobile ? 60 : "clamp(80px, 10vw, 140px)",
       paddingBottom: isMobile ? T.s.xl : "clamp(32px, 4vw, 48px)",
       position: "relative", zIndex: 1,

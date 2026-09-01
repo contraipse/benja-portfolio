@@ -64,7 +64,7 @@ export default function Nav() {
             {navLinks.map((item) => (
               <a
                 key={item}
-                href={item === "Contact" ? "mailto:hello@benja.art" : `/#${item.toLowerCase()}`}
+                href={`/#${item.toLowerCase()}`}
                 style={{
                   fontFamily: T.sans,
                   fontSize: 11,
@@ -157,7 +157,7 @@ export default function Nav() {
           {navLinks.map((item, i) => (
             <a
               key={item}
-              href={item === "Contact" ? "mailto:hello@benja.art" : `/#${item.toLowerCase()}`}
+              href={`/#${item.toLowerCase()}`}
               onClick={() => setMenuOpen(false)}
               style={{
                 fontFamily: T.serif,

@@ -15,7 +15,7 @@ button:focus-visible, a:focus-visible, [role="button"]:focus-visible { outline: 
 ::-webkit-scrollbar { display: none; }
 
 /* Fixed-nav offset for in-page anchors */
-#work, #about { scroll-margin-top: 84px; }
+#work, #about, #contact { scroll-margin-top: 84px; }
 
 /* Respect users who ask their OS to reduce motion: quiet the looping/declarative
    animations (marquee, lifeWave, letter waves) and CSS transitions. */
