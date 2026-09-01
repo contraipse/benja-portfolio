@@ -7,7 +7,7 @@ const LINKEDIN = 'https://www.linkedin.com/in/benjajuster/';
 
 // -- FOOTER --
 function Footer() {
-  const [footerRef, visible] = useInView({ threshold: 0.05 });
+  const [footerRef, visible, instant] = useInView({ threshold: 0.05 });
   const isMobile = useIsMobile();
 
 
@@ -23,7 +23,7 @@ function Footer() {
           color: T.text, margin: 0, lineHeight: 1,
           opacity: visible ? 1 : 0,
           transform: visible ? "translateY(0)" : "translateY(30px)",
-          transition: "all 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s",
+          transition: instant ? "none" : "all 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s",
         }}>
           Say{" "}
           <span style={{ display: "inline-block" }}>
@@ -40,7 +40,8 @@ function Footer() {
         {/* Contact details */}
         <div style={{
           opacity: visible ? 1 : 0, transform: visible ? "translateY(0)" : "translateY(20px)",
-          transition: "all 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.5s", marginTop: T.s.xxl,
+          transition: instant ? "none" : "all 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.5s",
+          marginTop: T.s.xxl,
         }}>
 
           {/* Email + copy */}
