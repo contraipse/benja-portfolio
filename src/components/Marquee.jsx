@@ -22,7 +22,8 @@ export function Marquee() {
     }}>
       <div style={{ display: "flex", gap: 56, animation: "marquee 40s linear infinite", width: "max-content" }}>
         {doubled.map((item, i) => (
-          <div key={i} style={{ display: "flex", alignItems: "center", gap: 56 }}>
+          // Four copies make the loop seamless; a screen reader only needs one.
+          <div key={i} aria-hidden={i >= disciplines.length ? "true" : undefined} style={{ display: "flex", alignItems: "center", gap: 56 }}>
             <span style={{
               fontFamily: T.sans, fontSize: "clamp(12px, 1vw, 14px)", fontWeight: 500,
               color: T.textFaint, whiteSpace: "nowrap", textTransform: "uppercase", letterSpacing: T.track,

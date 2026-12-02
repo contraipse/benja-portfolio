@@ -26,6 +26,7 @@ export function ProjectCard({ project, index, variant = "square", compact = fals
   return (
     <Wrapper
       ref={cardRef}
+      data-card=""
       {...wrapperProps}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
@@ -33,7 +34,6 @@ export function ProjectCard({ project, index, variant = "square", compact = fals
         opacity: enterOpacity,
         transform: `translateY(${enterY + parallaxY}px)`,
         cursor: href ? "pointer" : "default",
-        outline: "none",
         display: "block",
         textDecoration: "none",
         color: "inherit",

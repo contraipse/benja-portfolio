@@ -1241,50 +1241,10 @@
       }
     ];
 
-    function LoginScreen({ onLogin }) {
-      const [password, setPassword] = React.useState('');
-      const [shake, setShake] = React.useState(false);
-      const inputRef = React.useRef(null);
-
-      const handleSubmit = (e) => {
-        e.preventDefault();
-        if (password.toLowerCase() === 'sasquatch') {
-          onLogin();
-        } else {
-          setShake(true);
-          setTimeout(() => setShake(false), 400);
-          setPassword('');
-        }
-      };
-
-      return React.createElement('div', { className: 'login-container' },
-        React.createElement('div', { className: 'lock-icon' }),
-        React.createElement('div', { className: 'login-header' },
-          React.createElement('div', { className: 'wordmark serif' }, 'Benja')
-        ),
-        React.createElement('div', { className: 'login-content' },
-          React.createElement('h1', { className: 'login-title serif' }, 'The Dungeon'),
-          React.createElement('p', { className: 'login-subtitle' },
-            'Enter the name of the mythical creature that protects these pages:'
-          ),
-          React.createElement('form', { className: 'password-form', onSubmit: handleSubmit },
-            React.createElement('input', {
-              ref: inputRef,
-              type: 'password',
-              className: `password-input ${shake ? 'shake' : ''}`,
-              placeholder: 'Enter password',
-              value: password,
-              onChange: (e) => setPassword(e.target.value),
-              autoFocus: true
-            }),
-            React.createElement('button', { 
-              type: 'submit',
-              className: 'submit-button'
-            }, '→')
-          )
-        )
-      );
-    }
+    // The password is checked on the server now (middleware.js), before this
+    // page or any /img/dungeon/ photo is served. There used to be a client-side
+    // check here with the password in plain text, in a public repo, guarding
+    // photos that loaded without it.
 
     function Gallery({ onLogout }) {
       const [selectedProject, setSelectedProject] = React.useState(null);
@@ -1541,27 +1501,9 @@
     }
 
     function App() {
-      const [isLoggedIn, setIsLoggedIn] = React.useState(false);
-      const [transitioning, setTransitioning] = React.useState(false);
-
-      const handleLogin = () => {
-        setTransitioning(true);
-        setTimeout(() => {
-          setIsLoggedIn(true);
-          setTransitioning(false);
-        }, 500);
-      };
-
-      return React.createElement('div', {
-        style: {
-          opacity: transitioning ? 0 : 1,
-          transition: 'opacity 0.5s ease'
-        }
-      },
-        isLoggedIn
-          ? React.createElement(Gallery, { onLogout: () => setIsLoggedIn(false) })
-          : React.createElement(LoginScreen, { onLogin: handleLogin })
-      );
+      return React.createElement(Gallery, {
+        onLogout: () => { window.location.href = '/dungeon/logout'; }
+      });
     }
 
     const root = ReactDOM.createRoot(document.getElementById('root'));

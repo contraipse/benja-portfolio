@@ -43,10 +43,9 @@ for (const route of routes) {
       .replace(/<meta property="og:[^>]*>/g, '')
       .replace(/<meta name="twitter:[^>]*>/g, '')
       // The template is index.html, so every page inherited the homepage's hero
-      // preloads: a 320KB poster and a 13MB video that only the homepage renders.
-      // Fonts stay — those are used everywhere.
+      // poster preload (320KB), which only the homepage renders. Fonts stay —
+      // those are used everywhere.
       .replace(/<link rel="preload" as="image" href="\/img\/hero-poster\.jpg"[^>]*>\s*/, '')
-      .replace(/<link rel="preload" as="video" href="\/img\/hero-reel\.mp4"[^>]*>\s*/, '')
       .replace('</head>', `${head.tags}\n</head>`);
   }
 

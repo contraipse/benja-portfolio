@@ -25,7 +25,7 @@ export default function NotFound() {
   }, []);
 
   return (
-    <main style={{
+    <div style={{
       // Deeper top padding than a project page. The content here is four lines
       // long, and at the standard 120px it hangs off the top of an empty screen.
       maxWidth: 940, margin: '0 auto',
@@ -70,6 +70,6 @@ export default function NotFound() {
           </li>
         ))}
       </ul>
-    </main>
+    </div>
   );
 }

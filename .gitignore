@@ -10,3 +10,6 @@ benja-project-copy-review.xlsx
 
 # Recovered Squarespace copy and research notes — local reference, not part of the site
 content/
+
+# Python bytecode from the helper scripts
+__pycache__/

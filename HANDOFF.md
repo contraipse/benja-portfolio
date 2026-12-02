@@ -10,9 +10,11 @@ HTML. Positioning: *from underground immersive festivals to flagship conferences
 ## Stack
 
 - **Vite 6 + React 18**, `react-router-dom` v6
-- **No component library and no CSS files.** Every style is inline, pulling from
-  the token object `T` in `src/data/tokens.js`. Adding a stylesheet or a UI
-  library would fight the existing code, not help it.
+- **No component library, and styles are inline.** Every component style pulls
+  from the token object `T` in `src/data/tokens.js`. The one stylesheet,
+  `src/styles/global.css`, holds only what inline styles cannot express: resets,
+  keyframes, `:focus-visible` rules and the reduced-motion override. Adding a UI
+  library or per-component CSS would fight the existing code, not help it.
 - **Theme: light only.** A warm paper palette (`#FAF7F2` background, `#211E19`
   ink), square corners throughout (`T.r` is all zeroes on purpose). There is no
   dark mode, no toggle, no `data-theme`. An older dark theme was removed; if you
@@ -102,6 +104,10 @@ re-rendering the entire page. That bug was live and cost the prerender its value
 If you add a hook like these, follow the same pattern and use
 `useIsomorphicLayoutEffect`.
 
+The hero's entrance is a CSS keyframe (`heroReveal` in `global.css`), not state,
+so the prerendered headline is visible before and without JavaScript. Don't move
+it back to a `loaded` flag: that shipped the headline at `opacity:0`.
+
 The footer's copyright year comes from `__BUILD_YEAR__`, defined in
 `vite.config.js`, for the same reason: computing it at render time would break
 hydration on New Year's Day.
@@ -126,11 +132,32 @@ preview URLs automatically, but previews sit behind Vercel SSO
 (`all_except_custom_domains`), so status codes can only be checked on the live
 domain.
 
+`vercel.json` sets long cache headers: a year, immutable, for `/assets/` (file
+names are content-hashed) and a week for `/img/` (dungeon photos excluded). If
+you replace an image in place under the same name, rename it instead, or
+returning visitors may see the old one for up to a week. `trailingSlash: false`
+308s `/experiences/foo/` to `/experiences/foo`.
+
 `benjajuster.com` 308s to `benja.art`. The repo is **public** — `content/` and
 the review spreadsheet are gitignored on purpose.
 
-## Easter egg
+## Easter egg (the dungeon)
 
-`dungeon.html` is a standalone gallery, reached with the `S` key or by clicking
-the kinetic word in the hero. It is a separate Vite entry point and is
-disallowed in `robots.txt`.
+`dungeon.html` is a standalone gallery of early work, a separate Vite entry point,
+served at `/dungeon`. Nothing on the site links to it any more: the S-key and
+hero-word triggers that used to open it are gone. It still uses the old dark
+theme and custom cursor, which is a known leftover pending a decision.
+
+It is password-protected on the server by `middleware.js` (Vercel Routing
+Middleware). The middleware runs before `/dungeon`, `/dungeon.html` and anything
+under `/img/dungeon/` is served. Without a valid cookie the page shows a login
+form and photos return 404. The password is the `DUNGEON_PASSWORD` environment
+variable in Vercel (set it for Production and Preview). If it is unset, the
+dungeon is locked for everyone. Changing it signs everyone out. Visitors stay
+signed in for 30 days; `/dungeon/logout` signs out.
+
+The repo is public, so the dungeon photos and text are still readable on GitHub.
+The middleware protects the website only. Making the GitHub repo private (Vercel
+deploys private repos the same way) is what closes that.
+
+`/dungeon` is disallowed in `robots.txt` and the page is `noindex`.

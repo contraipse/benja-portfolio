@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /dungeon.html
+Disallow: /dungeon
 
 Sitemap: https://benja.art/sitemap.xml

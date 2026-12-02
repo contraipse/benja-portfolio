@@ -17,6 +17,7 @@ export default function Home() {
   return (
     <>
       <Nav />
+      <main id="main">
       <Hero />
       <Marquee />
       <ClientLogos />
@@ -24,6 +25,7 @@ export default function Home() {
       <ArchiveList />
       <AboutSection />
       <HighlightsStrip />
+      </main>
       <Footer />
     </>
   );

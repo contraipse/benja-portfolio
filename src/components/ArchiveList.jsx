@@ -128,6 +128,11 @@ export function ArchiveList() {
         {/* Mosaic tile grid — ALL projects always in DOM for SEO */}
         <div
           ref={gridRef}
+          id="archive-grid"
+          // Collapsed tiles are invisible but were still in the tab order: 18
+          // links a keyboard user tabbed through blind. inert takes them out
+          // until the grid opens. React 18 passes it through as an attribute.
+          inert={expanded ? undefined : ""}
           style={{
             display: "grid",
             gridTemplateColumns: `repeat(${cols}, 1fr)`,
@@ -175,7 +180,7 @@ export function ArchiveList() {
           display: "flex", justifyContent: "center",
           position: "relative", zIndex: 3,
         }}>
-          <button onClick={handleToggle} style={{
+          <button onClick={handleToggle} aria-expanded={expanded} aria-controls="archive-grid" style={{
             padding: "16px 40px",
             background: "transparent",
             border: `1px solid ${T.text}`,

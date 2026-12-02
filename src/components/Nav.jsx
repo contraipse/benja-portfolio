@@ -18,7 +18,9 @@ export default function Nav() {
 
   return (
     <>
-      <a href="/#work" style={{
+      {/* #main exists on every page. This used to point at /#work, which on a
+          project page reloaded the homepage instead of skipping anything. */}
+      <a href="#main" style={{
         position: "fixed", top: -100, left: 16, zIndex: 9999,
         padding: "12px 24px", background: T.text, color: T.bg,
         fontFamily: T.sans, fontSize: 14, fontWeight: 600,
@@ -88,6 +90,8 @@ export default function Nav() {
         {isMobile && (
           <button
             aria-label="Toggle menu"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
             onClick={() => setMenuOpen(!menuOpen)}
             style={{
               background: "none",
@@ -136,7 +140,7 @@ export default function Nav() {
 
       {/* Mobile menu overlay */}
       {isMobile && (
-        <div style={{
+        <div id="mobile-menu" inert={menuOpen ? undefined : ""} style={{
           position: "fixed",
           top: 60,
           left: 0,

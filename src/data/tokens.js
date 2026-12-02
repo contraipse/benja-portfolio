@@ -13,7 +13,9 @@ export const T = {
   surface: "#EDE8DE",   // image + video placeholder wells
   text: "#211E19",      // ink: headings, rules, emphasis
   textMuted: "#6E6A62", // body copy, nav, eyebrow labels
-  textFaint: "#8F8A80", // marquee, stat captions, copyright
+  textFaint: "#716C64", // marquee, stat captions, copyright. Was #8F8A80, which
+                        // measured 3.2:1 on bg and 3.0:1 on bgLight, under the
+                        // 4.5:1 AA minimum for small text. This clears 4.5 on both.
   border: "#DED9D0",    // every hairline and rule
   borderLight: "#DED9D0", // alias of border — was #EAE5DC
   dot: "#C9C3B8",       // marquee tick

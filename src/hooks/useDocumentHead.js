@@ -17,6 +17,9 @@ export function useDocumentHead(title, description) {
       tag.setAttribute('content', description);
     }
     let link = document.querySelector('link[rel="canonical"]');
-    if (link) link.setAttribute('href', 'https://benja.art' + window.location.pathname);
+    // Strip a trailing slash so /experiences/foo/ does not declare itself the
+    // canonical copy of /experiences/foo. Matches what the prerender writes.
+    const path = window.location.pathname.replace(/\/+$/, '') || '/';
+    if (link) link.setAttribute('href', 'https://benja.art' + path);
   }, [title, description]);
 }

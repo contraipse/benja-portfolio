@@ -42,10 +42,13 @@ export default function Hero() {
     };
   }, []);
 
+  // The entrance runs as a CSS animation, not state. It used to start from
+  // `loaded` (false until JS ran, plus 200ms), which put opacity:0 on the
+  // headline in the prerendered HTML: a blank hero without JavaScript, and the
+  // largest paint held back until the bundle loaded. A keyframe starts on first
+  // paint from the static HTML, and server and client render the same style.
   const reveal = (delay) => ({
-    opacity: loaded ? 1 : 0,
-    transform: loaded ? "translateY(0)" : "translateY(28px)",
-    transition: `opacity 0.9s cubic-bezier(0.16,1,0.3,1) ${delay}s, transform 0.9s cubic-bezier(0.16,1,0.3,1) ${delay}s`,
+    animation: `heroReveal 0.9s cubic-bezier(0.16,1,0.3,1) ${delay}s both`,
   });
 
   const kineticWord = (

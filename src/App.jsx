@@ -12,7 +12,7 @@ import { liveExperiences } from './data/experiences';
 const Chrome = ({ children }) => (
   <>
     <Nav />
-    {children}
+    <main id="main">{children}</main>
     <Footer />
   </>
 );
