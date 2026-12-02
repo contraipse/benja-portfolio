@@ -11,6 +11,7 @@
 import { next } from '@vercel/functions';
 
 export const config = {
+  runtime: 'nodejs',
   matcher: ['/dungeon', '/dungeon.html', '/dungeon/:path*', '/img/dungeon/:path*'],
 };
 
