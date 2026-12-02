@@ -57,12 +57,20 @@ Two 404 pages exist and must be kept in step:
 
 ## Content pipeline
 
-`outputs/copy_data.py` is the source of truth for case-study copy. It feeds
-`gen_experiences.py`, which generates `src/data/experiences.js`.
+Case-study copy lives in `src/data/experiences.js`. Its header says it is
+generated from the copy review workbook (`benja-project-copy-review.xlsx`, kept in
+the repo folder but gitignored) by `outputs/gen_experiences.py`, with
+`outputs/copy_data.py` in between.
 
-**Do not hand-edit `src/data/experiences.js`** — it is generated and your changes
-will be overwritten. Imagery, galleries, video IDs and stats live in
-`src/data/projects.js`.
+**Neither script is in the repo.** They lived in an old working folder that no
+longer exists. As of December 2026 the workbook and `experiences.js` still match
+(all 24 briefs checked).
+
+Until a generator is rebuilt, `experiences.js` is the file that ships, so edit it
+directly and make the same change in the workbook so the two stay in step. If
+you rebuild the generator, commit it under `scripts/` and update this section.
+
+Imagery, galleries, video IDs and stats live in `src/data/projects.js`.
 
 ## Images
 
@@ -118,8 +126,8 @@ preview URLs automatically, but previews sit behind Vercel SSO
 (`all_except_custom_domains`), so status codes can only be checked on the live
 domain.
 
-`benjajuster.com` 308s to `benja.art`. The repo is **public** — `content/`,
-`YOUR-CHECKLIST.md` and the review spreadsheet are gitignored on purpose.
+`benjajuster.com` 308s to `benja.art`. The repo is **public** — `content/` and
+the review spreadsheet are gitignored on purpose.
 
 ## Easter egg
 
