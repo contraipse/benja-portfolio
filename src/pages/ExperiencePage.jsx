@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { T } from '../data/tokens';
 import { liveExperiences } from '../data/experiences';
+import { tallImages } from '../data/tallImages';
 import { useIsMobile } from '../hooks/useIsMobile';
 import { useDocumentHead } from '../hooks/useDocumentHead';
 
@@ -155,7 +156,10 @@ export default function ExperiencePage({ experience }) {
             style={{
               position: "absolute", inset: 0,
               width: "100%", height: "100%",
-              objectFit: "cover", objectPosition: p.cropHint || "center",
+              // Portrait and square shots are shown whole on the surface well;
+              // cropping them to the box cut off heads. See make-thumbs.py.
+              objectFit: tallImages.has(media[idx]) ? "contain" : "cover",
+              objectPosition: tallImages.has(media[idx]) ? "center" : (p.cropHint || "center"),
               display: "block",
             }}
           />

@@ -1,5 +1,7 @@
-// GENERATED FILE. Source of truth is the copy review workbook.
-// Regenerate rather than hand-editing: outputs/gen_experiences.py
+// Case-study copy. Originally generated from the copy review workbook
+// (benja-project-copy-review.xlsx), but the generator script is no longer in the
+// repo, so edit this file directly and mirror the change in the workbook.
+// See "Content pipeline" in HANDOFF.md.
 
 export const experiences = [
   {
@@ -473,7 +475,6 @@ export const experiences = [
       "/img/uscnls-05.jpeg",
       "/img/uscnls-06.jpeg",
       "/img/uscnls-07.jpeg",
-      "/img/uscnls-08.jpeg",
       "/img/uscnls-09.jpg",
       "/img/uscnls-10.jpeg",
       "/img/uscnls-11.jpeg"

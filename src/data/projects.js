@@ -66,7 +66,7 @@ export const selectedWork = [
   { title: "USC Next Level Sports", category: "Executive Production", year: "2024", client: "USC", image: "/img/uscnls-01.jpeg",
     desc: "Produced USC's sports, media, and business conference at Intuit Dome: 30+ speakers, including NBA Commissioner Adam Silver, Maverick Carter, and ESPN's Jimmy Pitaro.",
     stats: [{ stat: "30+", label: "Speakers" }, { stat: "Intuit Dome", label: "Venue" }],
-    gallery: ["/img/uscnls-01.jpeg","/img/uscnls-02.jpeg","/img/uscnls-03.jpeg","/img/uscnls-04.jpeg","/img/uscnls-05.jpeg","/img/uscnls-06.jpeg","/img/uscnls-07.jpeg","/img/uscnls-08.jpeg","/img/uscnls-09.jpg","/img/uscnls-10.jpeg","/img/uscnls-11.jpeg"],
+    gallery: ["/img/uscnls-01.jpeg","/img/uscnls-02.jpeg","/img/uscnls-03.jpeg","/img/uscnls-04.jpeg","/img/uscnls-05.jpeg","/img/uscnls-06.jpeg","/img/uscnls-07.jpeg","/img/uscnls-09.jpg","/img/uscnls-10.jpeg","/img/uscnls-11.jpeg"],
     video: null },
   // ── Bento featured projects (also in hero grid) ──
   { title: "Google Cloud Next '25", category: "Executive Production", year: "2025", client: "Google", image: "/img/hero-next.jpg",
