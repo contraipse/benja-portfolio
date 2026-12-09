@@ -11,6 +11,27 @@ import { useDocumentHead } from '../hooks/useDocumentHead';
 const thumbFor = (src) =>
   `/img/thumbs/${src.split('/').pop().replace(/\.[^.]+$/, '')}.jpg`;
 
+// Turns the first occurrence of each link's text into an outbound link, so copy
+// can cite a source (a press piece, say) without moving out of plain strings.
+function withLinks(text, links) {
+  if (!links || !links.length) return text;
+  let parts = [text];
+  links.forEach(({ text: label, href }, li) => {
+    parts = parts.flatMap((part) => {
+      if (typeof part !== "string") return [part];
+      const i = part.indexOf(label);
+      if (i === -1) return [part];
+      return [
+        part.slice(0, i),
+        <a key={`l${li}`} href={href} target="_blank" rel="noopener noreferrer"
+          style={{ color: T.text, textDecoration: "none", borderBottom: `1px solid ${T.border}`, paddingBottom: 1 }}>{label}</a>,
+        part.slice(i + label.length),
+      ];
+    });
+  });
+  return parts;
+}
+
 // A single project, at its own URL. This replaces the click-to-open overlay so
 // every project is a real page a crawler and a link can reach.
 export default function ExperiencePage({ experience }) {
@@ -228,7 +249,7 @@ export default function ExperiencePage({ experience }) {
 
       <Section heading="Brief">{p.brief}</Section>
       <Section heading="Approach">{p.approach}</Section>
-      {p.outcome && <Section heading="Outcome">{p.outcome}</Section>}
+      {p.outcome && <Section heading="Outcome">{withLinks(p.outcome, p.outcomeLinks)}</Section>}
 
       {p.stats && p.stats.length > 0 && (
         <div style={{
