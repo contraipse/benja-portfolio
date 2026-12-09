@@ -165,10 +165,6 @@ export const selectedWork = [
     desc: "A two-week alternate reality game across the Bay Area that onboarded players into the story of Fallen Cosmos, a 100,000 sq ft warehouse staging of the Garden of Earthly Delights as immersive theater. Over 500 players followed an automated text system through checkpoints, puzzles, participating businesses, and pop-up performances, collecting keys that unlocked chests of handmade gifts and experiences at the event itself.",
     gallery: ["/img/ethereal-01.jpg","/img/ethereal-02.jpg","/img/ethereal-03.jpg","/img/ethereal-04.jpg","/img/ethereal-05.jpg"],
     video: null },
-  { title: "The Birding Club", category: "Creative Leadership", year: "2013", client: "Original Work", image: "/img/birding-03.jpg", cropHint: "center 65%",
-    desc: "A performance art piece at Symbiosis Festival: costumed birds performed choreographed routines while a theatrical birder taught the crowd about each species.",
-    gallery: ["/img/birding-01.jpg","/img/birding-02.jpg","/img/birding-03.jpg"],
-    video: null },
 ];
 
 export const clients = ["Google", "Riot Games", "Nike", "Red Bull", "GoPro", "Apple", "PepsiCo", "HubSpot", "Twitch", "Stripe", "Doritos", "USC"];
