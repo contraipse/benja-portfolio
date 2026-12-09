@@ -3,6 +3,12 @@
 
 // 6 curated hero activations — ordered for visual rhythm (alternating aspect ratios)
 export const featured = [
+  { title: "HubSpot UNBOUND '26", category: "Creative Leadership", year: "2026", client: "HubSpot",
+    desc: "Experiential creative lead for HubSpot's first UNBOUND after the INBOUND rebrand: about a dozen workstreams, including a slime lab with Sloomoo Institute, device-free anti-sessions, three networking hubs, and an NFC scavenger hunt.",
+    stats: [{ stat: "14,000+", label: "Registrants" }, { stat: "1.6M+", label: "Livestream Viewers" }],
+    image: "/img/unbound-01.jpg",
+    gallery: ["/img/unbound-01.jpg", "/img/unbound-02.jpg", "/img/unbound-03.jpg", "/img/unbound-04.jpg", "/img/unbound-05.jpg", "/img/unbound-06.jpg", "/img/unbound-07.jpg", "/img/unbound-08.jpg", "/img/unbound-09.jpg", "/img/unbound-10.jpg", "/img/unbound-11.jpg", "/img/unbound-12.jpg", "/img/unbound-13.jpg", "/img/unbound-14.jpg"],
+    video: null },
   { title: "Google Cloud Next '25", category: "Executive Production", year: "2025", client: "Google",
     desc: "Creative manager for Google's flagship cloud conference: a 35,000 sq ft AI-generated city with 40+ interactive activations, built for 36,000 attendees.",
     stats: [{ stat: "36,000+", label: "Attendees" }, { stat: "40+", label: "Activations" }, { stat: "35K sq ft", label: "Footprint" }],
@@ -33,12 +39,6 @@ export const featured = [
     image: "/img/1768594587623.jpeg", cropHint: "center 50%",
     gallery: ["/img/1768594587623.jpeg","/img/1768594580898.jpeg","/img/1768594586816.jpeg","/img/1768594586548.jpeg","/img/1768594586973.jpeg","/img/1768594586090.jpeg","/img/1768594584860.jpeg","/img/1768594584992.jpeg","/img/1768594580673.jpeg"],
     video: "4M8DM-d0IEA" },
-  { title: "Doritos Blaze The Beat", category: "Creative Leadership", year: "2018", client: "Doritos",
-    desc: "Led creative for the Doritos Blaze launch as the opening party of Life is Beautiful: thermal-camera games, pyrotechnics, and sets from Wiz Khalifa and Busta Rhymes for 2,000+ guests. Social engagement rose 200% during the festival.",
-    stats: [{ stat: "2,000+", label: "Attendees" }, { stat: "200%", label: "Social Lift" }],
-    image: "/img/doritos-02.jpg", cropHint: "center 30%",
-    gallery: ["/img/doritos-01.jpg","/img/doritos-02.jpg","/img/doritos-03.jpg","/img/doritos-04.jpg","/img/doritos-05.jpg","/img/doritos-06.jpg","/img/doritos-07.jpg","/img/doritos-08.jpg","/img/doritos-09.jpg","/img/doritos-10.jpg","/img/doritos-11.jpg"],
-    video: null },
 ];
 
 export const selectedWork = [
@@ -69,6 +69,12 @@ export const selectedWork = [
     gallery: ["/img/uscnls-01.jpeg","/img/uscnls-02.jpeg","/img/uscnls-03.jpeg","/img/uscnls-04.jpeg","/img/uscnls-05.jpeg","/img/uscnls-06.jpeg","/img/uscnls-07.jpeg","/img/uscnls-09.jpg","/img/uscnls-10.jpeg","/img/uscnls-11.jpeg"],
     video: null },
   // ── Bento featured projects (also in hero grid) ──
+  { title: "HubSpot UNBOUND '26", category: "Creative Leadership", year: "2026", client: "HubSpot",
+    desc: "Experiential creative lead for HubSpot's first UNBOUND after the INBOUND rebrand: about a dozen workstreams, including a slime lab with Sloomoo Institute, device-free anti-sessions, three networking hubs, and an NFC scavenger hunt.",
+    stats: [{ stat: "14,000+", label: "Registrants" }, { stat: "1.6M+", label: "Livestream Viewers" }],
+    image: "/img/unbound-01.jpg",
+    gallery: ["/img/unbound-01.jpg", "/img/unbound-02.jpg", "/img/unbound-03.jpg", "/img/unbound-04.jpg", "/img/unbound-05.jpg", "/img/unbound-06.jpg", "/img/unbound-07.jpg", "/img/unbound-08.jpg", "/img/unbound-09.jpg", "/img/unbound-10.jpg", "/img/unbound-11.jpg", "/img/unbound-12.jpg", "/img/unbound-13.jpg", "/img/unbound-14.jpg"],
+    video: null },
   { title: "Google Cloud Next '25", category: "Executive Production", year: "2025", client: "Google", image: "/img/hero-next.jpg",
     desc: "Creative manager for Google's flagship cloud conference: a 35,000 sq ft AI-generated city with 40+ interactive activations, built for 36,000 attendees.",
     stats: [{ stat: "36,000+", label: "Attendees" }, { stat: "40+", label: "Activations" }, { stat: "35K sq ft", label: "Footprint" }],
