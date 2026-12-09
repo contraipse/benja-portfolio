@@ -16,9 +16,9 @@ export const experiences = [
     "brief": "INBOUND ran for fifteen years before HubSpot renamed it UNBOUND in 2026. The first edition brought more than 14,000 registrants to Boston's Menino Convention & Exhibition Center from September 16 to 18, with 1.6 million more on the livestream. The rename gave the experiential program room to try formats the event had never run.",
     "approach": "I piloted the new experiential formats across about a dozen workstreams, from three festival stages and two hero sculptures to the Boundless lounges and a backstage portrait studio for talent. Plasticity Lab, built with Sloomoo Institute, was a hands-on neuroplasticity lab with a giant slime slingshot. Unplugged Studio ran device-free, small-group anti-sessions across three themed rooms. The Exchanges were three always-on networking hubs shaped like a house party, a billiards hall, and a workshop. The Unlock, an NFC scavenger hunt, sent attendees across the show floor and into the Boundless narrative. With sponsors and internal teams I built CallRail's Listening Lounge, AdRoll's ABM station, and the HubSpot Media Network's retro media exhibit.",
     "outcome": "More than 14,000 registrants and 1.6 million livestream viewers. BizBash featured UNBOUND in its Most Innovative Meetings of 2026 and covered Plasticity Lab, Unplugged Studio, The Exchanges, and The Unlock.",
-    "credits": "Agency: Agency EA. Partners: Eventbase, Komo, Sloomoo Institute. Client: HubSpot Global Events.",
+    "credits": "Agency: Agency EA. Partners: Eventbase, Komo, Sloomoo Institute. Client: HubSpot Global Events. Photos: Hyyer, Cheryl Richards.",
     "image": "/img/unbound-01.jpg",
-    "cropHint": null,
+    "cropHint": "center 60%",
     "gallery": [
       "/img/unbound-01.jpg",
       "/img/unbound-02.jpg",
@@ -33,7 +33,14 @@ export const experiences = [
       "/img/unbound-11.jpg",
       "/img/unbound-12.jpg",
       "/img/unbound-13.jpg",
-      "/img/unbound-14.jpg"
+      "/img/unbound-14.jpg",
+      "/img/unbound-15.jpg",
+      "/img/unbound-16.jpg",
+      "/img/unbound-17.jpg",
+      "/img/unbound-18.jpg",
+      "/img/unbound-19.jpg",
+      "/img/unbound-20.jpg",
+      "/img/unbound-21.jpg"
     ],
     "video": null,
     "vimeo": null,
@@ -47,7 +54,7 @@ export const experiences = [
         "label": "Livestream Viewers"
       }
     ],
-    "draft": true
+    "draft": false
   },
   {
     "slug": "google-cloud-next-25",
