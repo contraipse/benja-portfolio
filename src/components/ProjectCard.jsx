@@ -1,19 +1,12 @@
-import { useState, useRef } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { T } from '../data/tokens';
-import { useScrollProgress } from '../hooks/useScrollProgress';
+import { T, displayType } from '../data/tokens';
 import { urlForTitle } from '../data/experiences';
 
 export function ProjectCard({ project, index, variant = "square", compact = false, mosaic = false }) {
   const [hovered, setHovered] = useState(false);
   const [imgLoaded, setImgLoaded] = useState(false);
   const href = urlForTitle(project.title);
-  const cardRef = useRef(null);
-  const progress = useScrollProgress(cardRef);
-  // Card fades/slides in based on scroll position — appears during 0.05–0.3 range
-  const enterOpacity = Math.max(0, Math.min(1, (progress - 0.05) * 4));
-  const enterY = Math.max(0, 60 * (1 - enterOpacity));
-  const parallaxY = enterOpacity >= 1 ? (progress - 0.5) * -20 : 0;
   const aspectMap = { hero: "21/9", square: "4/3", tall: "3/4" };
 
   // A real anchor, not a click handler: middle-click, cmd-click and crawlers all
@@ -25,14 +18,11 @@ export function ProjectCard({ project, index, variant = "square", compact = fals
 
   return (
     <Wrapper
-      ref={cardRef}
       data-card=""
       {...wrapperProps}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       style={{
-        opacity: enterOpacity,
-        transform: `translateY(${enterY + parallaxY}px)`,
         cursor: href ? "pointer" : "default",
         display: "block",
         textDecoration: "none",
@@ -44,7 +34,7 @@ export function ProjectCard({ project, index, variant = "square", compact = fals
         position: "relative", overflow: "hidden",
         aspectRatio: mosaic ? undefined : aspectMap[variant],
         ...(mosaic ? { height: "100%" } : {}),
-        background: !imgLoaded ? `linear-gradient(90deg, ${T.surface} 25%, ${T.bgLight} 50%, ${T.surface} 75%)` : T.surface,
+        background: !imgLoaded ? `linear-gradient(90deg, ${T.surface} 25%, ${T.bg} 50%, ${T.surface} 75%)` : T.surface,
         backgroundSize: !imgLoaded ? "200% 100%" : "auto",
         animation: !imgLoaded ? "shimmer 1.5s ease-in-out infinite" : "none",
       }}>
@@ -55,31 +45,29 @@ export function ProjectCard({ project, index, variant = "square", compact = fals
           decoding="async"
           onLoad={() => setImgLoaded(true)}
           style={{
-            position: "absolute", inset: "-8%",
-            width: "116%", height: "116%",
+            position: "absolute", inset: 0,
+            width: "100%", height: "100%",
             objectFit: "cover", objectPosition: project.cropHint || "center",
             transform: hovered ? "scale(1.04)" : "scale(1)",
-            transition: "transform 0.8s cubic-bezier(0.16, 1, 0.3, 1)",
+            transition: "transform 0.5s ease",
           }}
         />
-        {/* Static bottom gradient. Base black is the ink, rgba(33,30,25,…) — it
-            used to be rgba(18,15,11,…), a second near-black that read cooler
-            than every other dark in the palette. */}
+        {/* Static bottom gradient in the ink black, so white type reads on any photo. */}
         <div style={{
           position: "absolute", inset: 0,
-          background: "linear-gradient(to top, rgba(33,30,25,0.62), transparent 38%)",
+          background: "linear-gradient(to top, rgba(17,17,17,0.66), rgba(17,17,17,0) 42%)",
         }} />
         <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, padding: compact ? "12px 14px 10px" : "20px 20px 18px" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}>
             <div>
               <span style={{
-                fontFamily: T.sans, fontSize: compact ? 9 : 11, color: "rgba(255,255,255,0.75)",
-                letterSpacing: T.track, textTransform: "uppercase",
-                display: "block", marginBottom: 6,
+                fontFamily: T.sans, fontSize: compact ? 12 : 14, fontWeight: 500, color: "#FFFFFF",
+                display: "block", marginBottom: compact ? 4 : 6,
               }}>{project.year}</span>
               <h3 style={{
-                fontFamily: T.serif, fontSize: compact ? "clamp(14px, 1.6vw, 20px)" : "clamp(22px, 2.5vw, 36px)",
-                fontWeight: 400, color: "#fff", margin: 0, lineHeight: 1.1,
+                ...displayType,
+                fontSize: compact ? "clamp(14px, 1.5vw, 19px)" : "clamp(22px, 2.3vw, 34px)",
+                color: "#FFFFFF", lineHeight: 1.08,
               }}>
                 {project.title}
               </h3>

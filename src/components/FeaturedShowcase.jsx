@@ -1,4 +1,4 @@
-import { T } from '../data/tokens';
+import { T, displayType } from '../data/tokens';
 import { useIsMobile } from '../hooks/useIsMobile';
 import { featured } from '../data/projects';
 import { ProjectCard } from './ProjectCard';
@@ -6,7 +6,7 @@ import { ProjectCard } from './ProjectCard';
 export function FeaturedShowcase() {
   const isMobile = useIsMobile();
   const gap = isMobile ? 12 : "clamp(10px, 1.2vw, 16px)";
-  const pad = isMobile ? "0 16px" : "0 clamp(24px, 5vw, 64px)";
+  const pad = isMobile ? `0 ${T.mobilePadX}px` : `0 ${T.padX}`;
   return (
     /* Space above the headline is deliberately several times the space below
        it. When the two were equal (measured 101px and 105px) the headline bound
@@ -16,11 +16,11 @@ export function FeaturedShowcase() {
       position: "relative", zIndex: 1,
     }}>
       <div style={{
-        padding: pad, marginBottom: isMobile ? 16 : 24,
+        padding: pad, marginBottom: isMobile ? 20 : 32,
         display: "flex", justifyContent: "space-between", alignItems: "flex-end",
       }}>
-        <h2 style={{ fontFamily: T.serif, fontSize: isMobile ? 32 : "clamp(40px, 5vw, 72px)", fontWeight: 300, color: T.text, margin: 0, lineHeight: 1 }}>
-          Selected Work
+        <h2 style={{ ...displayType, fontSize: isMobile ? 34 : "clamp(38px, 4.6vw, 68px)", lineHeight: 1 }}>
+          Selected work
         </h2>
       </div>
       <div style={{ padding: pad, display: "flex", flexDirection: "column", gap }}>

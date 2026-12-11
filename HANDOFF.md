@@ -15,10 +15,15 @@ HTML. Positioning: *from underground immersive festivals to flagship conferences
   `src/styles/global.css`, holds only what inline styles cannot express: resets,
   keyframes, `:focus-visible` rules and the reduced-motion override. Adding a UI
   library or per-component CSS would fight the existing code, not help it.
-- **Theme: light only.** A warm paper palette (`#FAF7F2` background, `#211E19`
-  ink), square corners throughout (`T.r` is all zeroes on purpose). There is no
-  dark mode, no toggle, no `data-theme`. An older dark theme was removed; if you
-  find a reference to one, it is a leftover.
+- **Theme: light only.** White (`#FFFFFF`), black ink (`#111111`) and one
+  orange (`#FF6A13`, from the portrait turtleneck) used as solid bands: client
+  logos, skills, stats, and the View all button. Text on orange is always black
+  (white fails contrast). Type is Zalando Sans SemiExpanded 800 for headings
+  (`T.display`, or spread `displayType`) and Zalando Sans for text, from Google
+  Fonts. No tracked uppercase labels, no scroll reveals or looping animation.
+  Square corners throughout (`T.r` is all zeroes on purpose). There is no dark
+  mode. The cream/Fraunces paper theme (2026) and an older dark theme were
+  removed; any reference to either is a leftover.
 
 ## Build
 
@@ -117,11 +122,12 @@ hydration on New Year's Day.
 Both logo rows use fixed grids rather than `flex-wrap`. Wrapping packs by width
 and strands a logo alone on the last row at some viewport sizes.
 
-- **Trusted By** — 12 logos, so 2 / 4 / 6 columns all divide evenly.
+- **Client logos** (orange band under the hero, untitled) — 12 logos, so 2 / 4 / 6 columns all divide evenly.
   Breakpoints: `<700`, `700–1023`, `≥1024`. Column count keys off real width,
   not the site-wide mobile flag, which flips at 768 and would put a tablet on two
   columns.
-- **Featured In** — 8 logos in a two-column grid on mobile. Order in
+- **Featured in** — its own section under the stats band; 8 logos in four
+  columns on desktop and two on mobile. Order in
   `src/data/press.js` matters: consecutive entries share a row, so the two wide
   mastheads sit together.
 

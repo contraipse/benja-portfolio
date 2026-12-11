@@ -1,10 +1,9 @@
 import React from 'react';
 import { T } from '../data/tokens';
 import { useIsMobile } from '../hooks/useIsMobile';
-import { useInView } from '../hooks/useInView';
 import { clients } from '../data/projects';
 
-// ── CLIENT LOGOS ── Inline SVG wordmarks, ink fill, optically balanced ──
+// ── CLIENT LOGOS ── Inline SVG wordmarks, black fill on the orange band, optically balanced ──
 const CLIENT_LOGOS = {
   "Google": { h: 30, svg: (fill) => React.createElement("svg", { viewBox: "0 0 272 92", fill: "none", xmlns: "http://www.w3.org/2000/svg", style: { height: "100%" } },
     React.createElement("path", { fill, d: "M115.75 47.18c0 12.77-9.99 22.18-22.25 22.18s-22.25-9.41-22.25-22.18C71.25 34.32 81.24 25 93.5 25s22.25 9.32 22.25 22.18zm-9.74 0c0-7.98-5.79-13.44-12.51-13.44S80.99 39.2 80.99 47.18c0 7.9 5.79 13.44 12.51 13.44s12.51-5.55 12.51-13.44z" }),
@@ -113,7 +112,7 @@ const CLIENT_LOGOS = {
   )},
 };
 
-function ClientLogoItem({ name, visible, isMobile }) {
+function ClientLogoItem({ name, isMobile }) {
   const logo = CLIENT_LOGOS[name];
   if (!logo) return null;
 
@@ -121,19 +120,12 @@ function ClientLogoItem({ name, visible, isMobile }) {
     <div style={{
       display: "flex", alignItems: "center", justifyContent: "center",
       height: 64,
-      opacity: visible ? 0.55 : 0,
-      transition: "opacity 0.3s ease",
-      cursor: "default",
-    }}
-      onMouseEnter={e => { e.currentTarget.style.opacity = "0.9"; }}
-      onMouseLeave={e => { if (visible) e.currentTarget.style.opacity = "0.55"; }}
-    >
+    }}>
       <div role="img" aria-label={`${name} logo`} style={{
         height: logo.h * 1.15,
         display: "flex", alignItems: "center",
-        // 0.9 rather than 0.82: a half-width grid cell gives more room than the
-        // old free wrap did. The constraint is GoPro, the widest mark, at 123px
-        // against a 128px cell on a 320px phone.
+        // The constraint is GoPro, the widest mark, against a half-width cell
+        // on a 320px phone.
         transform: isMobile ? "scale(0.9)" : "none",
       }}>
         {logo.svg(T.text)}
@@ -142,59 +134,35 @@ function ClientLogoItem({ name, visible, isMobile }) {
   );
 }
 
+// Untitled on purpose: the logos are the statement. Static, full strength, on
+// the orange band directly under the hero.
 export function ClientLogos() {
-  const [ref, visible] = useInView({ threshold: 0.15 });
   const isMobile = useIsMobile();
-  // Column count is driven by real width, not the site-wide mobile flag: that
-  // flag flips at 768, which would put a tablet on two columns and leave huge
-  // gaps. The widest mark (GoPro) is 137px, so four across needs ~700px and six
-  // needs ~1024px. 12 logos divide evenly by 2, 4 and 6, so no tier orphans one.
+  // Column count is driven by real width, not the site-wide mobile flag. The
+  // widest mark (GoPro) is 137px, so four across needs ~700px and six needs
+  // ~1024px. 12 logos divide evenly by 2, 4 and 6, so no tier orphans one.
   const under700 = useIsMobile(699);
   const under1024 = useIsMobile(1023);
   const columns = under700 ? 2 : under1024 ? 4 : 6;
 
   return (
-    <section ref={ref} style={{
-      /* Lower half of the tinted band the marquee opens, which is why there is
-         no rule on top — the block's upper edge belongs to the marquee. The
-         logos used to sit on the page ground with only whitespace between them
-         and Selected Work, so the headline read as a caption for them rather
-         than the start of a section.
-
-         The top value is the internal gap from the marquee down to the label,
-         not a band edge; the bottom is the shared token. Asymmetric on purpose:
-         the label is 13px of faint type and does not fill the space it
-         occupies, so equal padding reads top-heavy. */
-      background: T.bgLight,
-      borderBottom: `1px solid ${T.border}`,
+    <section aria-label="Clients" style={{
+      background: T.accent,
       padding: isMobile
-        ? "36px 20px 48px"
-        : `clamp(36px, 4.5vw, 48px) clamp(24px, 5vw, 64px) ${T.bandPadBottom}`,
+        ? `44px ${T.mobilePadX}px 48px`
+        : `${T.bandPad} ${T.padX}`,
       position: "relative", zIndex: 1,
     }}>
-      <div style={{ textAlign: "center", marginBottom: isMobile ? 14 : 22 }}>
-        <span style={{
-          fontFamily: T.sans, fontSize: 10, fontWeight: 600, color: T.textFaint,
-          letterSpacing: T.trackWide, textTransform: "uppercase",
-          opacity: visible ? 1 : 0, transition: "opacity 0.6s ease",
-        }}>Trusted By</span>
-      </div>
-      {/* A fixed column count, not a wrapping line. Splitting the list into two
-          flex rows only looked even at desktop widths: at 768 each half wrapped
-          and stranded Apple and USC on rows of their own, and at 390 USC sat
-          alone under a row of three. There are 12 logos, so 2, 4 and 6 columns
-          all divide exactly and no width can produce an orphan. */}
       <div style={{
-        padding: "18px 12px 0",
         display: "grid",
         gridTemplateColumns: `repeat(${columns}, 1fr)`,
         justifyItems: "center",
         alignItems: "center",
         columnGap: isMobile ? 20 : "clamp(24px, 4vw, 64px)",
-        rowGap: isMobile ? 26 : 42,
+        rowGap: isMobile ? 22 : 36,
       }}>
         {clients.map((name) => (
-          <ClientLogoItem key={name} name={name} visible={visible} isMobile={isMobile} />
+          <ClientLogoItem key={name} name={name} isMobile={isMobile} />
         ))}
       </div>
     </section>

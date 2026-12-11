@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useEffect } from 'react';
-import { T } from '../data/tokens';
+import { T, displayType } from '../data/tokens';
 import { useIsMobile } from '../hooks/useIsMobile';
 import { liveExperiences } from '../data/experiences';
 
@@ -32,13 +32,12 @@ export default function NotFound() {
       padding: isMobile ? `120px ${T.mobilePadX}px 80px` : `180px ${T.padX} 120px`,
     }}>
       <p style={{
-        fontFamily: T.sans, fontSize: 11, fontWeight: 600, letterSpacing: T.track,
-        textTransform: 'uppercase', color: T.textFaint, margin: '0 0 16px',
+        fontFamily: T.sans, fontSize: 16, fontWeight: 500, color: T.textMuted, margin: '0 0 16px',
       }}>404</p>
 
       <h1 style={{
-        fontFamily: T.serif, fontSize: 'clamp(32px, 5vw, 54px)', fontWeight: 300,
-        color: T.text, margin: '0 0 20px', lineHeight: 1.1,
+        ...displayType, fontSize: 'clamp(32px, 5vw, 54px)',
+        margin: '0 0 20px', lineHeight: 1.05,
       }}>That page isn’t here.</h1>
 
       <p style={{
@@ -58,12 +57,12 @@ export default function NotFound() {
             <Link
               to={e.url}
               style={{
-                fontFamily: T.sans, fontSize: 15, color: T.textMuted,
+                fontFamily: T.sans, fontSize: 16, fontWeight: 500, color: T.text,
                 textDecoration: 'none', display: 'inline-flex', alignItems: 'center',
                 gap: 8, minHeight: 32, transition: 'color 0.3s ease',
               }}
-              onMouseEnter={(ev) => { ev.currentTarget.style.color = T.text; }}
-              onMouseLeave={(ev) => { ev.currentTarget.style.color = T.textMuted; }}
+              onMouseEnter={(ev) => { ev.currentTarget.style.textDecoration = 'underline'; }}
+              onMouseLeave={(ev) => { ev.currentTarget.style.textDecoration = 'none'; }}
             >
               {e.title} <span aria-hidden="true">→</span>
             </Link>

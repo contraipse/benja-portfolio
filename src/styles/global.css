@@ -1,24 +1,19 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
-html {
-  background: #FAF7F2;
-  color: #211E19;
-  /* Fraunces SOFT axis: softens the terminals so the display serif reads
-     as ink on paper. Inherited rather than set per component; Space
-     Grotesk has no SOFT axis, so the declaration is ignored there.
-     opsz is deliberately left out so font-optical-sizing stays auto. */
-  font-variation-settings: "SOFT" 45;
+html { background: #FFFFFF; color: #111111; }
+body {
+  background: #FFFFFF; overflow-x: hidden; color: #111111; overscroll-behavior-y: none;
+  font-family: 'Zalando Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
-body { background: #FAF7F2; overflow-x: hidden; color: #211E19; overscroll-behavior-y: none; }
-::selection { background: rgba(33,30,25,0.14); color: #211E19; }
-:focus-visible { outline: 2px solid rgba(33,30,25,0.6); outline-offset: 2px; }
-button:focus-visible, a:focus-visible, [role="button"]:focus-visible { outline: 2px solid rgba(33,30,25,0.6); outline-offset: 2px; }
+::selection { background: #FF6A13; color: #111111; }
+:focus-visible { outline: 2px solid #111111; outline-offset: 2px; }
+button:focus-visible, a:focus-visible, [role="button"]:focus-visible { outline: 2px solid #111111; outline-offset: 2px; }
 ::-webkit-scrollbar { display: none; }
 
 /* Fixed-nav offset for in-page anchors */
 #work, #about, #contact { scroll-margin-top: 84px; }
 
-/* Respect users who ask their OS to reduce motion: quiet the looping/declarative
-   animations (marquee, lifeWave, letter waves) and CSS transitions. */
+/* Respect users who ask their OS to reduce motion. */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -29,37 +24,16 @@ button:focus-visible, a:focus-visible, [role="button"]:focus-visible { outline: 
 }
 
 /* Project cards. The ring is drawn inside the card, on top of the photo, because
-   the archive tiles clip anything outside their cell. Paper then ink, so it
+   the archive tiles clip anything outside their cell. White then black, so it
    reads on a dark photo and on a light one. */
 a[data-card] { position: relative; }
 a[data-card]:focus-visible { outline: none; }
 a[data-card]:focus-visible::after {
   content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
-  box-shadow: inset 0 0 0 2px #FAF7F2, inset 0 0 0 4px #211E19;
+  box-shadow: inset 0 0 0 2px #FFFFFF, inset 0 0 0 4px #111111;
 }
 
-/* ── Essential keyframes (kept) ── */
-@keyframes heroReveal { 0% { opacity: 0; transform: translateY(28px); } 100% { opacity: 1; transform: translateY(0); } }
-@keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-@keyframes mobileLetterWave { 0%,100%{ transform: translateY(0); } 50%{ transform: translateY(-4px); } }
-
-/* ── About section reveals ── */
-@keyframes clipRevealLeft {
-  0% { clip-path: inset(0 100% 0 0); }
-  100% { clip-path: inset(0 0 0 0); }
-}
-@keyframes splitReveal {
-  0% { opacity: 0; transform: translateY(100%); }
-  100% { opacity: 1; transform: translateY(0); }
-}
-
-/* ── Footer "hello." wave ── */
-@keyframes lifeWave {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-6px); }
-}
-
-/* ── Shimmer for loading skeletons ── */
+/* Loading skeleton for card photos */
 @keyframes shimmer {
   0% { background-position: -200% 0; }
   100% { background-position: 200% 0; }

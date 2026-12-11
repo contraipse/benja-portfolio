@@ -181,24 +181,24 @@ export function ArchiveList() {
           position: "relative", zIndex: 3,
         }}>
           <button onClick={handleToggle} aria-expanded={expanded} aria-controls="archive-grid" style={{
-            padding: "16px 40px",
-            background: "transparent",
-            border: `1px solid ${T.text}`,
-            cursor: "pointer", fontFamily: T.sans, fontSize: 14, fontWeight: 500,
+            padding: "16px 36px",
+            minHeight: 52,
+            background: T.accent,
+            border: "none",
+            cursor: "pointer", fontFamily: T.sans, fontSize: 16, fontWeight: 600,
             color: T.text,
-            letterSpacing: "0.5px",
-            transition: "background .25s, color .25s",
+            transition: "background .2s, color .2s",
           }}
             onMouseEnter={(e) => {
               e.currentTarget.style.background = T.text;
-              e.currentTarget.style.color = T.bg;
+              e.currentTarget.style.color = T.accent;
             }}
             onMouseLeave={(e) => {
-              e.currentTarget.style.background = "transparent";
+              e.currentTarget.style.background = T.accent;
               e.currentTarget.style.color = T.text;
             }}
           >
-            {expanded ? "Show Less" : `View All ${selectedWork.length} Projects`}
+            {expanded ? "Show less" : `View all ${selectedWork.length} projects`}
           </button>
         </div>
       </div>

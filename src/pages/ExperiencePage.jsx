@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { T } from '../data/tokens';
+import { T, displayType } from '../data/tokens';
 import { liveExperiences } from '../data/experiences';
 import { tallImages } from '../data/tallImages';
 import { useIsMobile } from '../hooks/useIsMobile';
@@ -24,7 +24,7 @@ function withLinks(text, links) {
       return [
         part.slice(0, i),
         <a key={`l${li}`} href={href} target="_blank" rel="noopener noreferrer"
-          style={{ color: T.text, textDecoration: "none", borderBottom: `1px solid ${T.border}`, paddingBottom: 1 }}>{label}</a>,
+          style={{ color: T.text, textDecoration: "underline", textUnderlineOffset: 3 }}>{label}</a>,
         part.slice(i + label.length),
       ];
     });
@@ -112,16 +112,15 @@ export default function ExperiencePage({ experience }) {
 
   const label = (s) => (
     <span style={{
-      fontFamily: T.sans, fontSize: 10, fontWeight: 600, letterSpacing: T.track,
-      textTransform: "uppercase", color: T.textFaint, display: "block", marginBottom: 4,
+      fontFamily: T.sans, fontSize: 14, fontWeight: 400,
+      color: T.textMuted, display: "block", marginBottom: 2,
     }}>{s}</span>
   );
 
   const Section = ({ heading, children }) => (
     <section style={{ marginTop: T.s.xl }}>
       <h2 style={{
-        fontFamily: T.sans, fontSize: 11, fontWeight: 600, letterSpacing: T.track,
-        textTransform: "uppercase", color: T.textFaint, margin: "0 0 10px",
+        ...displayType, fontSize: isMobile ? 20 : 22, lineHeight: 1.2, margin: "0 0 10px",
       }}>{heading}</h2>
       <p style={{
         fontFamily: T.sans, fontSize: isMobile ? 15 : 17, color: T.textMuted,
@@ -136,22 +135,22 @@ export default function ExperiencePage({ experience }) {
       padding: isMobile ? `88px ${T.mobilePadX}px 60px` : `120px ${T.padX} 80px`,
     }}>
       <Link to="/" style={{
-        fontFamily: T.sans, fontSize: 12, letterSpacing: T.track, textTransform: "uppercase",
-        color: T.textMuted, textDecoration: "none",
+        fontFamily: T.sans, fontSize: 15, fontWeight: 500,
+        color: T.text, textDecoration: "none", minHeight: 44,
         display: "inline-flex", alignItems: "center", gap: 8, marginBottom: T.s.xl,
       }}>
         <span aria-hidden="true">←</span> All work
       </Link>
 
       <h1 style={{
-        fontFamily: T.serif, fontSize: "clamp(38px, 6vw, 68px)", fontWeight: 300,
-        color: T.text, margin: "0 0 20px", lineHeight: 1.05,
+        ...displayType, fontSize: "clamp(34px, 5.4vw, 64px)",
+        margin: "0 0 24px", lineHeight: 1.04,
       }}>{p.title}</h1>
 
       <div style={{ display: "flex", gap: 32, flexWrap: "wrap", marginBottom: T.s.xl }}>
-        <div>{label("Client")}<span style={{ fontFamily: T.sans, fontSize: 14, color: T.text }}>{p.client}</span></div>
-        <div>{label("Role")}<span style={{ fontFamily: T.sans, fontSize: 14, color: T.text }}>{p.role}</span></div>
-        {p.year && <div>{label("Year")}<span style={{ fontFamily: T.sans, fontSize: 14, color: T.text }}>{p.year}</span></div>}
+        <div>{label("Client")}<span style={{ fontFamily: T.sans, fontSize: 16, fontWeight: 500, color: T.text }}>{p.client}</span></div>
+        <div>{label("Role")}<span style={{ fontFamily: T.sans, fontSize: 16, fontWeight: 500, color: T.text }}>{p.role}</span></div>
+        {p.year && <div>{label("Year")}<span style={{ fontFamily: T.sans, fontSize: 16, fontWeight: 500, color: T.text }}>{p.year}</span></div>}
       </div>
 
       {media.length > 0 && (
@@ -255,21 +254,19 @@ export default function ExperiencePage({ experience }) {
         <div style={{
           display: "flex", flexWrap: "wrap",
           gap: isMobile ? "20px 32px" : "24px 56px",
-          padding: `${T.s.lg}px 0`,
-          borderTop: `1px solid ${T.border}`,
-          borderBottom: `1px solid ${T.border}`,
-          marginTop: T.s.xl,
+          padding: isMobile ? "28px 20px" : "32px 36px",
+          background: T.accent,
+          marginTop: T.s.xxl,
         }}>
           {p.stats.map((st) => (
             <div key={st.label}>
               <span style={{
-                fontFamily: T.serif, fontWeight: 600, color: T.text, lineHeight: 1,
+                ...displayType, lineHeight: 1,
                 fontSize: isMobile ? "clamp(26px, 8vw, 34px)" : "clamp(32px, 3.4vw, 46px)",
                 display: "block",
               }}>{st.stat}</span>
               <span style={{
-                fontFamily: T.sans, fontSize: 10, fontWeight: 600, letterSpacing: T.track,
-                textTransform: "uppercase", color: T.textFaint,
+                fontFamily: T.sans, fontSize: 15, color: T.text,
                 display: "block", marginTop: 6,
               }}>{st.label}</span>
             </div>
@@ -281,8 +278,7 @@ export default function ExperiencePage({ experience }) {
       {creditPairs.length > 0 && (
         <section style={{ marginTop: T.s.xxl }}>
           <h2 style={{
-            fontFamily: T.sans, fontSize: 11, fontWeight: 600, letterSpacing: T.track,
-            textTransform: "uppercase", color: T.textFaint, margin: "0 0 16px",
+            ...displayType, fontSize: isMobile ? 20 : 22, lineHeight: 1.2, margin: "0 0 16px",
           }}>Credits</h2>
           <dl style={{
             display: "grid", margin: 0, maxWidth: 660,
@@ -292,9 +288,7 @@ export default function ExperiencePage({ experience }) {
             {creditPairs.map(([role, who]) => (
               <div key={role + who} style={{ display: "contents" }}>
                 <dt style={{
-                  fontFamily: T.sans, fontSize: 10, fontWeight: 600, letterSpacing: T.track,
-                  textTransform: "uppercase", color: T.textFaint,
-                  paddingTop: isMobile ? 0 : 3,
+                  fontFamily: T.sans, fontSize: 14, fontWeight: 600, color: T.text,
                 }}>{role}</dt>
                 <dd style={{
                   fontFamily: T.sans, fontSize: 14, color: T.textMuted,
@@ -313,10 +307,10 @@ export default function ExperiencePage({ experience }) {
         flexDirection: isMobile ? "column" : "row",
       }}>
         <Link to={prev.url} style={{
-          fontFamily: T.sans, fontSize: 13, color: T.textMuted, textDecoration: "none",
+          fontFamily: T.sans, fontSize: 15, fontWeight: 500, color: T.text, textDecoration: "none",
         }}>← {prev.title}</Link>
         <Link to={next.url} style={{
-          fontFamily: T.sans, fontSize: 13, color: T.textMuted, textDecoration: "none",
+          fontFamily: T.sans, fontSize: 15, fontWeight: 500, color: T.text, textDecoration: "none",
           textAlign: isMobile ? "left" : "right",
         }}>{next.title} →</Link>
       </nav>

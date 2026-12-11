@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { T } from '../data/tokens';
+import { T, displayType } from '../data/tokens';
 import { useIsMobile } from '../hooks/useIsMobile';
 
 export default function Nav() {
@@ -41,16 +41,12 @@ export default function Nav() {
         alignItems: "center",
         padding: isMobile ? "0 20px" : "0 clamp(24px, 5vw, 64px)",
         height: isMobile ? 60 : 72,
-        background: "rgba(250,247,242,0.9)",
-        backdropFilter: "blur(16px)",
-        borderBottom: `1px solid ${T.borderLight}`,
+        background: T.bg,
       }}>
         <Link to="/" aria-label="Benja Juster, home" style={{ textDecoration: "none" }}>
           <span style={{
-            fontFamily: T.serif,
-            fontSize: isMobile ? 22 : 24,
-            fontWeight: 400,
-            color: T.text,
+            ...displayType,
+            fontSize: isMobile ? 20 : 22,
           }}>
             Benja Juster
           </span>
@@ -69,16 +65,15 @@ export default function Nav() {
                 href={`/#${item.toLowerCase()}`}
                 style={{
                   fontFamily: T.sans,
-                  fontSize: 11,
+                  fontSize: 16,
                   fontWeight: 500,
-                  letterSpacing: T.track,
-                  color: T.textMuted,
+                  color: T.text,
                   textDecoration: "none",
-                  textTransform: "uppercase",
-                  transition: "color 0.15s",
+                  textUnderlineOffset: 5,
+                  textDecorationThickness: 2,
                 }}
-                onMouseEnter={(e) => { e.target.style.color = T.text; }}
-                onMouseLeave={(e) => { e.target.style.color = T.textMuted; }}
+                onMouseEnter={(e) => { e.target.style.textDecorationLine = "underline"; }}
+                onMouseLeave={(e) => { e.target.style.textDecorationLine = "none"; }}
               >
                 {item}
               </a>
@@ -147,8 +142,7 @@ export default function Nav() {
           right: 0,
           bottom: 0,
           zIndex: 99,
-          background: "rgba(250,247,242,0.97)",
-          backdropFilter: "blur(24px)",
+          background: T.bg,
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
@@ -156,22 +150,17 @@ export default function Nav() {
           gap: 32,
           opacity: menuOpen ? 1 : 0,
           pointerEvents: menuOpen ? "auto" : "none",
-          transition: "opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1)",
+          transition: "opacity 0.2s ease",
         }}>
-          {navLinks.map((item, i) => (
+          {navLinks.map((item) => (
             <a
               key={item}
               href={`/#${item.toLowerCase()}`}
               onClick={() => setMenuOpen(false)}
               style={{
-                fontFamily: T.serif,
+                ...displayType,
                 fontSize: 36,
-                fontWeight: 300,
-                color: T.text,
                 textDecoration: "none",
-                opacity: menuOpen ? 1 : 0,
-                transform: menuOpen ? "translateY(0)" : "translateY(20px)",
-                transition: `all 0.5s cubic-bezier(0.16, 1, 0.3, 1) ${0.1 + i * 0.08}s`,
               }}
             >
               {item}

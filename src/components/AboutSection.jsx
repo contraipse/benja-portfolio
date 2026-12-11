@@ -1,99 +1,53 @@
-import React, { useRef, useState, useCallback} from 'react';
-import { useScrollProgress } from '../hooks/useScrollProgress';
-import { useInView } from '../hooks/useInView';
+import React, { useState } from 'react';
 import { useIsMobile } from '../hooks/useIsMobile';
-import { T } from '../data/tokens';
-
+import { T, displayType } from '../data/tokens';
 
 export function AboutSection() {
-  const sectionRef = useRef(null);
-  const progress = useScrollProgress(sectionRef);
-  const [ref, visible] = useInView({ threshold: 0.08 });
   const isMobile = useIsMobile();
   const [isWinking, setIsWinking] = useState(false);
 
-  // Preload wink image to prevent flash on first hover
+  // Preload the wink image so the first hover doesn't flash.
   React.useEffect(() => {
     const img = new Image();
     img.src = "/img/portrait-wink.jpg";
   }, []);
-  // Two hooks want this same node: useInView for the reveal, useScrollProgress for
-  // the parallax. Both hand back object refs, so fan the node out to each.
-  const setSectionNode = useCallback((el) => {
-    ref.current = el;
-    sectionRef.current = el;
-  }, [ref]);
-
-  const imageY = isMobile ? 0 : (progress - 0.5) * -30;
-  const textY = isMobile ? 0 : (progress - 0.5) * 15;
-
-  // Split headline into words for staggered reveal
-  const headlineWords1 = ["I", "translate", "complex", "ideas"];
 
   return (
-    <section id="about" ref={setSectionNode} style={{
-      padding: isMobile ? "60px 20px" : "clamp(80px, 12vw, 160px) clamp(24px, 5vw, 64px) 80px",
-      position: "relative", overflow: "hidden", zIndex: 1,
-      minHeight: "auto", display: "flex", alignItems: "center",
+    <section id="about" style={{
+      padding: isMobile
+        ? `64px ${T.mobilePadX}px`
+        : `clamp(80px, 9vw, 128px) ${T.padX}`,
+      position: "relative", zIndex: 1,
     }}>
       <div style={{
-        display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr",
-        gap: isMobile ? 32 : "clamp(40px, 6vw, 100px)", alignItems: "center",
-        width: "100%",
+        display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1.1fr",
+        gap: isMobile ? 32 : "clamp(40px, 5vw, 72px)", alignItems: "center",
       }}>
-        {/* Image side — clip-path wipe reveal */}
-        <div style={{
-          transform: `translateY(${imageY}px)`,
-          animation: visible ? "clipRevealLeft 1s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both" : "none",
-          opacity: visible ? 1 : 0,
-        }}>
-          <div style={{
-            overflow: "hidden", aspectRatio: "4/3.7",
-            position: "relative", maxHeight: "70vh",
-          }}>
-            <img
-              src={isWinking ? "/img/portrait-wink.jpg" : "/img/portrait.jpg"}
-              alt="Portrait of Benja Juster, Creative Director and Experience Designer"
-              onMouseEnter={() => setIsWinking(true)}
-              onMouseLeave={() => setIsWinking(false)}
-              onTouchStart={() => { setIsWinking(true); setTimeout(() => setIsWinking(false), 800); }}
-              style={{
-                width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 5%",
-                background: T.bg, cursor: "pointer",
-                transition: "opacity 0.15s ease",
-              }}
-            />
-          </div>
+        <div style={{ overflow: "hidden", aspectRatio: "4/3.7", position: "relative", maxHeight: "70vh" }}>
+          <img
+            src={isWinking ? "/img/portrait-wink.jpg" : "/img/portrait.jpg"}
+            alt="Portrait of Benja Juster, Creative Director and Experience Designer"
+            onMouseEnter={() => setIsWinking(true)}
+            onMouseLeave={() => setIsWinking(false)}
+            onTouchStart={() => { setIsWinking(true); setTimeout(() => setIsWinking(false), 800); }}
+            style={{
+              width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 5%",
+              background: T.surface, cursor: "pointer", display: "block",
+            }}
+          />
         </div>
 
-        {/* Text side — staggered reveal */}
-        <div style={{ transform: `translateY(${textY}px)` }}>
-          {/* Headline with word-by-word split reveal */}
-          <h2 style={{ fontFamily: T.serif, fontSize: isMobile ? "clamp(28px, 8vw, 40px)" : "clamp(36px, 4.5vw, 64px)", fontWeight: 300, color: T.text, lineHeight: 1.15, overflow: "hidden" }}>
-            <span style={{ display: "block", overflow: "hidden", textWrap: "balance" }}>
-              {headlineWords1.map((word, i) => (
-                <span key={i} style={{
-                  display: "inline-block", marginRight: "0.25em",
-                  animation: visible ? `splitReveal 0.7s cubic-bezier(0.16, 1, 0.3, 1) ${0.4 + i * 0.08}s both` : "none",
-                  opacity: visible ? undefined : 0,
-                }}>{word}</span>
-              ))}
-            </span>
-            <span style={{ display: "block", overflow: "hidden" }}>
-              <span style={{
-                display: "inline-block", fontStyle: "italic", color: T.text,
-                animation: visible ? `splitReveal 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.75s both` : "none",
-                opacity: visible ? undefined : 0,
-              }}>into human stories.</span>
-            </span>
+        <div>
+          <h2 style={{
+            ...displayType,
+            fontSize: isMobile ? "clamp(28px, 8vw, 38px)" : "clamp(32px, 3.9vw, 58px)",
+            lineHeight: 1.08, textWrap: "balance",
+          }}>
+            I translate complex ideas into human stories.
           </h2>
-
-          {/* Body text — fade up */}
           <p style={{
-            fontFamily: T.sans, fontSize: "clamp(14px, 1.2vw, 16px)", color: T.textMuted,
-            lineHeight: 1.75, marginTop: 24, maxWidth: 480,
-            opacity: visible ? 1 : 0, transform: visible ? "translateY(0)" : "translateY(20px)",
-            transition: "all 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.85s",
+            fontFamily: T.sans, fontSize: 16, color: T.textMuted,
+            lineHeight: 1.7, marginTop: 24, maxWidth: 520,
           }}>
             Fifteen years of leading experiential creative, from flagship conferences for Google and Apple to volunteer-built art festivals. I design experiences that turn audiences into participants, and skeptics into believers. I build immersive environments where the technology works backstage so the people can be the show. Getting there has meant teams of 50+, five continents, and budgets over $30M. I also serve on the Board of Directors for Take 3 Presents, a nonprofit nurturing creativity through experiential art.
           </p>
