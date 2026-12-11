@@ -39,3 +39,12 @@ a[data-card]:focus-visible::after {
   0% { background-position: -200% 0; }
   100% { background-position: 200% 0; }
 }
+
+/* Skills ticker. The track is two copies of the list; moving it by half its
+   width loops without a seam. Hover pauses it; reduced motion stops it. */
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.ticker-track { display: inline-flex; animation: ticker 40s linear infinite; will-change: transform; }
+.ticker:hover .ticker-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track { animation: none !important; }
+}

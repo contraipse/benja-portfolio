@@ -2,45 +2,43 @@ import { T, displayType } from '../data/tokens';
 import { useIsMobile } from '../hooks/useIsMobile';
 
 export const skills = [
-  "Creative direction",
   "Experience strategy",
-  "Brand activations",
+  "Creative direction",
   "Experiential design",
   "Interactive technology",
+  "Brand activations",
   "Building teams",
 ];
 
-// Square tags on white in an equal-width grid, so every row lines up.
-// Every row repeats the same pattern: the middle column (desktop) or the
-// right column (phone) is a black inset outline, the rest are orange.
+const srOnly = {
+  position: "absolute", width: 1, height: 1, padding: 0, margin: -1,
+  overflow: "hidden", clip: "rect(0 0 0 0)", whiteSpace: "nowrap", border: 0,
+};
+
+// A full-bleed black band with the skills sliding past. The track holds the
+// list twice and moves by half its width, so the loop has no seam. Screen
+// readers get a plain list instead. Animation lives in global.css (.ticker).
 export function SkillsBand() {
   const isMobile = useIsMobile();
+  const run = (copy) => skills.map((s) => (
+    <span key={`${copy}-${s}`} style={{ display: "inline-flex", alignItems: "center" }}>
+      {s}
+      <span style={{ color: T.accent, margin: isMobile ? "0 18px" : "0 clamp(20px, 2vw, 32px)" }}>✱</span>
+    </span>
+  ));
   return (
     <section aria-label="What I do" style={{
-      padding: isMobile ? `0 ${T.mobilePadX}px` : `0 ${T.padX}`,
+      background: T.text, color: T.bg, overflow: "hidden",
+      padding: isMobile ? "18px 0" : "clamp(22px, 2.2vw, 30px) 0",
       position: "relative", zIndex: 1,
     }}>
-      <ul style={{
-        listStyle: "none", padding: 0, maxWidth: 1100,
-        display: "grid", gridTemplateColumns: isMobile ? "1fr 1fr" : "repeat(3, 1fr)",
-        gap: isMobile ? 8 : 12,
-        ...displayType, margin: "0 auto",
-        fontSize: isMobile ? 15 : "clamp(18px, 1.7vw, 26px)", lineHeight: 1.15,
+      <ul style={srOnly}>{skills.map((s) => <li key={s}>{s}</li>)}</ul>
+      <div className="ticker" aria-hidden="true" style={{
+        ...displayType, color: T.bg, whiteSpace: "nowrap",
+        fontSize: isMobile ? 24 : "clamp(28px, 2.8vw, 44px)", lineHeight: 1.1,
       }}>
-        {skills.map((s, i) => {
-          const outlined = isMobile ? i % 2 === 1 : i % 3 === 1;
-          return (
-          <li key={s} style={{
-            display: "flex", alignItems: "center", justifyContent: "center",
-            textAlign: "center",
-            padding: isMobile ? "10px" : "18px 20px",
-            minHeight: isMobile ? 64 : undefined,
-            background: outlined ? "transparent" : T.accent,
-            boxShadow: outlined ? `inset 0 0 0 2px ${T.text}` : "none",
-          }}>{s}</li>
-          );
-        })}
-      </ul>
+        <div className="ticker-track">{run("a")}{run("b")}</div>
+      </div>
     </section>
   );
 }
