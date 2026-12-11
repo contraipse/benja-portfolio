@@ -12,8 +12,8 @@ export function FeaturedIn() {
   return (
     <section style={{
       padding: isMobile
-        ? `56px ${T.mobilePadX}px 0`
-        : `clamp(64px, 6vw, 80px) ${T.padX} 0`,
+        ? `56px ${T.mobilePadX}px 64px`
+        : `clamp(64px, 6vw, 80px) ${T.padX} clamp(72px, 8vw, 112px)`,
       position: "relative", zIndex: 1,
     }}>
       <h2 style={{ ...displayType, fontSize: isMobile ? 26 : "clamp(24px, 2.4vw, 34px)", lineHeight: 1 }}>

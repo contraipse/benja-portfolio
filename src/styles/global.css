@@ -8,6 +8,7 @@ body {
 ::selection { background: #FF6A13; color: #111111; }
 :focus-visible { outline: 2px solid #111111; outline-offset: 2px; }
 button:focus-visible, a:focus-visible, [role="button"]:focus-visible { outline: 2px solid #111111; outline-offset: 2px; }
+footer a:focus-visible { outline-color: #FFFFFF; }
 ::-webkit-scrollbar { display: none; }
 
 /* Fixed-nav offset for in-page anchors */

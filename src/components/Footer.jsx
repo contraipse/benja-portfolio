@@ -4,9 +4,14 @@ import { useIsMobile } from '../hooks/useIsMobile';
 const EMAIL = 'hello@benja.art';
 const LINKEDIN = 'https://www.linkedin.com/in/benjajuster/';
 
+// The footer is a black block that closes the page: white type, orange underlines.
+const INK_ON_DARK = "#FFFFFF";
+const MUTED_ON_DARK = "#A3A3A3"; // about 8:1 on #111
+
 const underline = {
-  color: T.text,
+  color: INK_ON_DARK,
   textDecoration: "underline",
+  textDecorationColor: T.accent,
   textDecorationThickness: 2,
   textUnderlineOffset: 6,
 };
@@ -21,9 +26,10 @@ function Footer() {
       paddingTop: isMobile ? 64 : "clamp(72px, 9vw, 128px)",
       paddingBottom: isMobile ? T.s.xl : 28,
       position: "relative", zIndex: 1,
+      background: T.text, color: INK_ON_DARK,
     }}>
       <div style={{ padding: pad }}>
-        <h2 style={{ ...displayType, fontSize: "clamp(48px, 7vw, 104px)", lineHeight: 1 }}>
+        <h2 style={{ ...displayType, color: INK_ON_DARK, fontSize: "clamp(48px, 7vw, 104px)", lineHeight: 1 }}>
           Say hello.
         </h2>
 
@@ -49,7 +55,7 @@ function Footer() {
       </div>
 
       <div style={{ padding: pad, marginTop: isMobile ? T.s.xxxl : "clamp(72px, 8vw, 96px)" }}>
-        <span style={{ fontFamily: T.sans, fontSize: 13, color: T.textMuted }}>
+        <span style={{ fontFamily: T.sans, fontSize: 13, color: MUTED_ON_DARK }}>
           {'©'} {__BUILD_YEAR__} Benja Juster. Los Angeles, CA.
         </span>
       </div>
