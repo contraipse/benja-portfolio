@@ -24,6 +24,7 @@ export const tallImages = new Set([
   "/img/gcs-08.jpg",
   "/img/gcs-23.jpg",
   "/img/gcs-26.jpg",
+  "/img/google-es-04.jpg",
   "/img/lagb-15.jpeg",
   "/img/megabots-08.jpg",
   "/img/rbhack-05.jpg",
