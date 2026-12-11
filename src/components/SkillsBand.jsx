@@ -7,7 +7,7 @@ export const skills = [
   "Brand activations",
   "Experiential design",
   "Interactive technology",
-  "Team leadership",
+  "Building teams",
 ];
 
 // Square tags on white in an equal-width grid, so every row lines up.
