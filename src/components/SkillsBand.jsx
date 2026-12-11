@@ -37,7 +37,9 @@ export function SkillsBand() {
         ...displayType, color: T.bg, whiteSpace: "nowrap",
         fontSize: isMobile ? 24 : "clamp(28px, 2.8vw, 44px)", lineHeight: 1.1,
       }}>
-        <div className="ticker-track">{run("a")}{run("b")}</div>
+        {/* Phone type is smaller, so the track is shorter and the same 34s loop
+            crawls. 16s on a phone keeps it at roughly desktop speed or a touch faster. */}
+        <div className="ticker-track" style={{ animationDuration: isMobile ? "16s" : undefined }}>{run("a")}{run("b")}</div>
       </div>
     </section>
   );
