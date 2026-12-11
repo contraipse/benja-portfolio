@@ -1,7 +1,7 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
-html { background: #FFFFFF; color: #111111; }
+html { background: #F7F7F5; color: #111111; }
 body {
-  background: #FFFFFF; overflow-x: hidden; color: #111111; overscroll-behavior-y: none;
+  background: #F7F7F5; overflow-x: hidden; color: #111111; overscroll-behavior-y: none;
   font-family: 'Zalando Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   -webkit-font-smoothing: antialiased;
 }
