@@ -1,5 +1,5 @@
 import React from 'react';
-import { T, displayType } from '../data/tokens';
+import { T } from '../data/tokens';
 import { useIsMobile } from '../hooks/useIsMobile';
 import { clients } from '../data/projects';
 
@@ -134,7 +134,8 @@ function ClientLogoItem({ name, isMobile }) {
   );
 }
 
-// Static, full strength, on the orange band directly under the hero.
+// Untitled on purpose: the logos are the statement. Static, full strength, on
+// the orange band directly under the hero.
 export function ClientLogos() {
   const isMobile = useIsMobile();
   // Column count is driven by real width, not the site-wide mobile flag. The
@@ -145,21 +146,13 @@ export function ClientLogos() {
   const columns = under700 ? 2 : under1024 ? 4 : 6;
 
   return (
-    <section aria-labelledby="clients-heading" style={{
+    <section aria-label="Clients" style={{
       background: T.accent,
       padding: isMobile
         ? `44px ${T.mobilePadX}px 48px`
         : `${T.bandPad} ${T.padX}`,
       position: "relative", zIndex: 1,
     }}>
-      <h2 id="clients-heading" style={{
-        ...displayType,
-        fontSize: isMobile ? 26 : "clamp(24px, 2.4vw, 34px)",
-        lineHeight: 1,
-        marginBottom: isMobile ? 24 : 32,
-      }}>
-        Clients
-      </h2>
       <div style={{
         display: "grid",
         gridTemplateColumns: `repeat(${columns}, 1fr)`,
