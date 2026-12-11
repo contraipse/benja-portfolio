@@ -27,16 +27,27 @@ export function FeaturedIn() {
         gap: isMobile ? "28px 20px" : "40px",
       }}>
         {withLogo.map((p) => (
-          <img
-            key={p.name}
-            src={p.logo}
-            alt={p.name}
-            style={{
-              height: (p.logoHeight || 18) * (isMobile ? 1.1 : 1.35),
-              width: "auto", maxWidth: "100%", objectFit: "contain",
-              display: "block", opacity: 0.9,
-            }}
-          />
+          // The logo files come in slightly different near-blacks. The img
+          // sets the size and carries the alt text but is invisible; a mask of
+          // the same file on top fills it with the exact ink.
+          <span key={p.name} style={{ position: "relative", display: "block", maxWidth: "100%" }}>
+            <img
+              src={p.logo}
+              alt={p.name}
+              style={{
+                height: (p.logoHeight || 18) * (isMobile ? 1.1 : 1.35),
+                width: "auto", maxWidth: "100%", objectFit: "contain",
+                display: "block", opacity: 0,
+              }}
+            />
+            <span aria-hidden="true" style={{
+              position: "absolute", inset: 0, background: T.text,
+              WebkitMaskImage: `url(${p.logo})`, maskImage: `url(${p.logo})`,
+              WebkitMaskSize: "contain", maskSize: "contain",
+              WebkitMaskRepeat: "no-repeat", maskRepeat: "no-repeat",
+              WebkitMaskPosition: "left center", maskPosition: "left center",
+            }} />
+          </span>
         ))}
       </div>
       {named.length > 0 && (

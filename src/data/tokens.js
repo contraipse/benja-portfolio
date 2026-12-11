@@ -33,6 +33,12 @@ export const T = {
 };
 
 // Shared heading style: the display face at 800 with tight tracking.
+// The ink as rgba, for gradients that fade it to transparent.
+export const ink = (alpha) => {
+  const n = parseInt(T.text.slice(1), 16);
+  return `rgba(${n >> 16}, ${(n >> 8) & 255}, ${n & 255}, ${alpha})`;
+};
+
 export const displayType = {
   fontFamily: T.display,
   fontWeight: 800,

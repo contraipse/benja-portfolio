@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { T, displayType } from '../data/tokens';
+import { T, displayType, ink } from '../data/tokens';
 import { urlForTitle } from '../data/experiences';
 
 export function ProjectCard({ project, index, variant = "square", compact = false, mosaic = false }) {
@@ -58,8 +58,8 @@ export function ProjectCard({ project, index, variant = "square", compact = fals
           // Archive tiles are small and their titles often wrap to two lines,
           // so their gradient runs darker and higher.
           background: compact
-            ? "linear-gradient(to top, rgba(17,17,17,0.78), rgba(17,17,17,0) 60%)"
-            : "linear-gradient(to top, rgba(17,17,17,0.66), rgba(17,17,17,0) 42%)",
+            ? `linear-gradient(to top, ${ink(0.78)}, ${ink(0)} 60%)`
+            : `linear-gradient(to top, ${ink(0.66)}, ${ink(0)} 42%)`,
         }} />
         <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, padding: compact ? "12px 14px 10px" : "20px 20px 18px" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}>
