@@ -55,7 +55,11 @@ export function ProjectCard({ project, index, variant = "square", compact = fals
         {/* Static bottom gradient in the ink black, so white type reads on any photo. */}
         <div style={{
           position: "absolute", inset: 0,
-          background: "linear-gradient(to top, rgba(17,17,17,0.66), rgba(17,17,17,0) 42%)",
+          // Archive tiles are small and their titles often wrap to two lines,
+          // so their gradient runs darker and higher.
+          background: compact
+            ? "linear-gradient(to top, rgba(17,17,17,0.78), rgba(17,17,17,0) 60%)"
+            : "linear-gradient(to top, rgba(17,17,17,0.66), rgba(17,17,17,0) 42%)",
         }} />
         <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, padding: compact ? "12px 14px 10px" : "20px 20px 18px" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}>
