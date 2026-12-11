@@ -27,7 +27,7 @@
 
 <!-- Google Analytics (GA4) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-P4ETWLX99E"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-P4ETWLX99E');</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-P4ETWLX99E');document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href^="mailto:"]');if(a&&window.gtag){gtag('event','contact_email',{link_url:a.href,page_location:location.href,transport_type:'beacon'});}},true);</script>
 
 <!-- Preload hero poster for fast LCP -->
 <link rel="preload" as="image" href="/img/hero-poster.jpg" fetchpriority="high" />
