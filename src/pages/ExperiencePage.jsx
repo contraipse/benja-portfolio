@@ -163,7 +163,9 @@ export default function ExperiencePage({ experience }) {
             width: "100%",
             aspectRatio: isMobile ? "4 / 3" : "16 / 10",
             overflow: "hidden",
-            background: T.surface,
+            // A whole portrait shot sits on the page color, so the bars read as
+            // margin rather than a grey box.
+            background: tallImages.has(media[idx]) ? T.bg : T.surface,
             marginBottom: T.s.md,
             cursor: media.length > 1 ? "pointer" : "default",
           }}
@@ -308,19 +310,29 @@ export default function ExperiencePage({ experience }) {
         </section>
       )}
 
-      <div style={{ height: 1, background: T.border, margin: `${T.s.xxl}px 0 ${T.s.lg}px` }} />
-
-      <nav style={{
-        display: "flex", justifyContent: "space-between", gap: T.s.md,
-        flexDirection: isMobile ? "column" : "row",
+      {/* Previous outlined, next in orange: the way forward is the loud one. */}
+      <nav aria-label="More projects" style={{
+        display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr",
+        gap: isMobile ? 10 : 16, marginTop: T.s.xxl,
       }}>
-        <Link to={prev.url} style={{
-          fontFamily: T.sans, fontSize: 15, fontWeight: 500, color: T.text, textDecoration: "none",
-        }}>← {prev.title}</Link>
-        <Link to={next.url} style={{
-          fontFamily: T.sans, fontSize: 15, fontWeight: 500, color: T.text, textDecoration: "none",
-          textAlign: isMobile ? "left" : "right",
-        }}>{next.title} →</Link>
+        {[["Previous project", prev, false], ["Next project", next, true]].map(([label, proj, isNext]) => (
+          <Link key={label} to={proj.url} data-projnav style={{
+            display: "flex", flexDirection: "column", gap: 10,
+            alignItems: isNext && !isMobile ? "flex-end" : "flex-start",
+            textAlign: isNext && !isMobile ? "right" : "left",
+            padding: isMobile ? "20px" : "28px 32px",
+            background: isNext ? T.accent : "transparent",
+            boxShadow: isNext ? "none" : `inset 0 0 0 2px ${T.text}`,
+            color: T.text, textDecoration: "none",
+          }}>
+            <span style={{ fontFamily: T.sans, fontSize: 13, fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase" }}>
+              {isNext ? `${label} →` : `← ${label}`}
+            </span>
+            <span data-projnav-title style={{ ...displayType, fontSize: isMobile ? 22 : "clamp(22px, 2vw, 30px)", lineHeight: 1.1 }}>
+              {proj.title}
+            </span>
+          </Link>
+        ))}
       </nav>
     </article>
   );

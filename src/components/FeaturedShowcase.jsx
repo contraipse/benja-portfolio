@@ -19,7 +19,7 @@ export function FeaturedShowcase() {
         padding: pad, marginBottom: isMobile ? 20 : 32,
         display: "flex", justifyContent: "space-between", alignItems: "flex-end",
       }}>
-        <h2 style={{ ...displayType, fontSize: isMobile ? 34 : "clamp(38px, 4.6vw, 68px)", lineHeight: 1 }}>
+        <h2 style={{ ...displayType, fontSize: isMobile ? 26 : "clamp(28px, 3vw, 44px)", lineHeight: 1 }}>
           Selected work
         </h2>
       </div>
