@@ -50,5 +50,5 @@ a[data-card]:focus-visible::after {
 }
 
 /* Previous / next project boxes on case study pages. */
-a[data-projnav] [data-projnav-title] { text-decoration: underline transparent; text-underline-offset: 4px; text-decoration-thickness: 2px; transition: text-decoration-color 0.15s; }
+a[data-projnav] [data-projnav-title] { text-decoration: underline transparent; text-underline-offset: 3px; text-decoration-thickness: 1.5px; transition: text-decoration-color 0.15s; }
 a[data-projnav]:hover [data-projnav-title] { text-decoration-color: currentColor; }

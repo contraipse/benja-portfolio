@@ -313,22 +313,22 @@ export default function ExperiencePage({ experience }) {
       {/* Previous outlined, next in orange: the way forward is the loud one. */}
       <nav aria-label="More projects" style={{
         display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr",
-        gap: isMobile ? 10 : 16, marginTop: T.s.xxl,
+        gap: isMobile ? 8 : 12, marginTop: T.s.xxl,
       }}>
         {[["Previous project", prev, false], ["Next project", next, true]].map(([label, proj, isNext]) => (
           <Link key={label} to={proj.url} data-projnav style={{
-            display: "flex", flexDirection: "column", gap: 10,
+            display: "flex", flexDirection: "column", gap: 4,
             alignItems: isNext && !isMobile ? "flex-end" : "flex-start",
             textAlign: isNext && !isMobile ? "right" : "left",
-            padding: isMobile ? "20px" : "28px 32px",
+            padding: isMobile ? "12px 14px" : "14px 18px",
             background: isNext ? T.accent : "transparent",
             boxShadow: isNext ? "none" : `inset 0 0 0 2px ${T.text}`,
             color: T.text, textDecoration: "none",
           }}>
-            <span style={{ fontFamily: T.sans, fontSize: 13, fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase" }}>
+            <span style={{ fontFamily: T.sans, fontSize: 11, fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase" }}>
               {isNext ? `${label} →` : `← ${label}`}
             </span>
-            <span data-projnav-title style={{ ...displayType, fontSize: isMobile ? 22 : "clamp(22px, 2vw, 30px)", lineHeight: 1.1 }}>
+            <span data-projnav-title style={{ ...displayType, fontSize: isMobile ? 16 : 18, lineHeight: 1.15 }}>
               {proj.title}
             </span>
           </Link>
