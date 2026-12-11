@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
 import { useIsMobile } from '../hooks/useIsMobile';
 import { T, displayType } from '../data/tokens';
+import { useSkillsLayout, AboutSkills } from './SkillsBand';
 
 export function AboutSection() {
   const isMobile = useIsMobile();
   const [isWinking, setIsWinking] = useState(false);
+  const skillsLayout = useSkillsLayout();
 
   // Preload the wink image so the first hover doesn't flash.
   React.useEffect(() => {
@@ -51,6 +53,7 @@ export function AboutSection() {
           }}>
             Fifteen years of leading experiential creative, from flagship conferences for Google and Apple to volunteer-built art festivals. I design experiences that turn audiences into participants, and skeptics into believers. I build immersive environments where the technology works backstage so the people can be the show. Getting there has meant teams of 50+, five continents, and budgets over $30M. I also serve on the Board of Directors for Take 3 Presents, a nonprofit nurturing creativity through experiential art.
           </p>
+          {skillsLayout === "about" && <AboutSkills />}
         </div>
       </div>
     </section>
