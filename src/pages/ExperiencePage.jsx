@@ -251,24 +251,32 @@ export default function ExperiencePage({ experience }) {
       {p.outcome && <Section heading="Outcome">{withLinks(p.outcome, p.outcomeLinks)}</Section>}
 
       {p.stats && p.stats.length > 0 && (
+        // Same look as the homepage results band: big numbers split by ink
+        // dividers. Columns size to their numbers so "$67,411+" never collides;
+        // a phone stacks them with the divider turned on its side.
         <div style={{
-          display: "flex", flexWrap: "wrap",
-          gap: isMobile ? "20px 32px" : "24px 56px",
-          padding: isMobile ? "28px 20px" : "32px 36px",
+          display: "grid",
+          gridTemplateColumns: isMobile ? "1fr" : `repeat(${p.stats.length}, max-content)`,
+          padding: isMobile ? "8px 20px" : "36px 40px",
           background: T.accent,
           marginTop: T.s.xxl,
         }}>
-          {p.stats.map((st) => (
-            <div key={st.label}>
+          {p.stats.map((st, i) => (
+            <div key={st.label} style={{
+              display: "flex", flexDirection: "column", gap: isMobile ? 6 : 10,
+              paddingTop: isMobile ? 18 : 4, paddingBottom: isMobile ? 18 : 4,
+              paddingRight: isMobile || i === p.stats.length - 1 ? 0 : 36,
+              paddingLeft: !isMobile && i > 0 ? 36 : 0,
+              borderLeft: !isMobile && i > 0 ? `2px solid ${T.text}` : "none",
+              borderTop: isMobile && i > 0 ? `2px solid ${T.text}` : "none",
+            }}>
               <span style={{
-                ...displayType, lineHeight: 1,
-                fontSize: isMobile ? "clamp(26px, 8vw, 34px)" : "clamp(32px, 3.4vw, 46px)",
-                display: "block",
+                ...displayType, lineHeight: 1, whiteSpace: "nowrap",
+                fontSize: isMobile ? 34 : "clamp(34px, 3.3vw, 50px)",
               }}>{st.stat}</span>
-              <span style={{
-                fontFamily: T.sans, fontSize: 15, color: T.text,
-                display: "block", marginTop: 6,
-              }}>{st.label}</span>
+              <span style={{ fontFamily: T.sans, fontSize: isMobile ? 14 : 15, lineHeight: 1.4, color: T.text }}>
+                {st.label}
+              </span>
             </div>
           ))}
         </div>
