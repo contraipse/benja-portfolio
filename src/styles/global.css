@@ -1,13 +1,13 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
-html { background: #F7F7F5; color: #111111; }
+html { background: #F7F7F5; color: #1A1A1A; }
 body {
-  background: #F7F7F5; overflow-x: hidden; color: #111111; overscroll-behavior-y: none;
+  background: #F7F7F5; overflow-x: hidden; color: #1A1A1A; overscroll-behavior-y: none;
   font-family: 'Zalando Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   -webkit-font-smoothing: antialiased;
 }
-::selection { background: #FF6A13; color: #111111; }
-:focus-visible { outline: 2px solid #111111; outline-offset: 2px; }
-button:focus-visible, a:focus-visible, [role="button"]:focus-visible { outline: 2px solid #111111; outline-offset: 2px; }
+::selection { background: #FF6A13; color: #1A1A1A; }
+:focus-visible { outline: 2px solid #1A1A1A; outline-offset: 2px; }
+button:focus-visible, a:focus-visible, [role="button"]:focus-visible { outline: 2px solid #1A1A1A; outline-offset: 2px; }
 footer a:focus-visible { outline-color: #FFFFFF; }
 ::-webkit-scrollbar { display: none; }
 
@@ -31,7 +31,7 @@ a[data-card] { position: relative; }
 a[data-card]:focus-visible { outline: none; }
 a[data-card]:focus-visible::after {
   content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
-  box-shadow: inset 0 0 0 2px #FFFFFF, inset 0 0 0 4px #111111;
+  box-shadow: inset 0 0 0 2px #FFFFFF, inset 0 0 0 4px #1A1A1A;
 }
 
 /* Loading skeleton for card photos */

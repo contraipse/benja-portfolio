@@ -6,7 +6,7 @@ const LINKEDIN = 'https://www.linkedin.com/in/benjajuster/';
 
 // The footer is a black block that closes the page: white type, orange underlines.
 const INK_ON_DARK = T.bg; // the page off-white, so the two read as one pair
-const MUTED_ON_DARK = "#A3A3A3"; // about 8:1 on #111
+const MUTED_ON_DARK = "#A3A3A3"; // about 6.9:1 on the ink
 
 const underline = {
   color: INK_ON_DARK,

@@ -1,14 +1,14 @@
 // ─── DESIGN TOKENS ─── Off-white, black and one orange.
 //
 // The orange is taken from the turtleneck in the About portrait. Text on it is
-// always black: black on #FF6A13 measures about 6.6:1, white about 2.9:1.
+// always the ink: #1A1A1A on #FF6A13 measures about 6.1:1, white about 2.9:1.
 // Radius stays all-zero: square edges site-wide.
 export const T = {
   // Colors
   bg: "#F7F7F5",        // page: a soft off-white, pure white read too bright
   surface: "#EAEAE8",   // image and video placeholder wells
-  text: "#111111",      // ink: headings, body emphasis, text on orange
-  textMuted: "#555555", // body copy and secondary text, 7.5:1 on white
+  text: "#1A1A1A",      // ink, a soft off-black used for every black on the site: headings, body emphasis, text on orange
+  textMuted: "#555555", // body copy and secondary text, 7:1 on the page
   border: "#E2E2E2",    // the few rules that remain (thumbnails, project nav)
   accent: "#FF6A13",    // orange bands and the View all button
 
