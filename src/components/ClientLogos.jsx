@@ -149,8 +149,8 @@ export function ClientLogos() {
     <section aria-label="Clients" style={{
       background: T.accent,
       padding: isMobile
-        ? `44px ${T.mobilePadX}px 48px`
-        : `${T.bandPad} ${T.padX}`,
+        ? `26px ${T.mobilePadX}px 28px`
+        : `clamp(24px, 2.6vw, 36px) ${T.padX}`,
       position: "relative", zIndex: 1,
     }}>
       <div style={{
@@ -159,7 +159,7 @@ export function ClientLogos() {
         justifyItems: "center",
         alignItems: "center",
         columnGap: isMobile ? 20 : "clamp(24px, 4vw, 64px)",
-        rowGap: isMobile ? 22 : 36,
+        rowGap: isMobile ? 12 : 16,
       }}>
         {clients.map((name) => (
           <ClientLogoItem key={name} name={name} isMobile={isMobile} />

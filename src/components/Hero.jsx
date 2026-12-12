@@ -15,7 +15,7 @@ export default function Hero() {
       {/* Split: statement left, 16:9 reel right */}
       <div style={{
         display: "grid",
-        gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr",
+        gridTemplateColumns: isMobile ? "1fr" : "2fr 3fr",
         gap: isMobile ? 28 : "clamp(32px, 4vw, 56px)",
         alignItems: "center",
       }}>
