@@ -83,7 +83,95 @@ export default function ExperiencePage({ experience }) {
     };
   }, [media.length]);
 
-  const next_image = () => setIdx((idx + 1) % media.length);
+  const n = media.length;
+  const wrap = (i) => (i + n) % n;
+
+  // Drag or swipe the main image. The track holds the previous, current and next
+  // shots side by side; the pointer drags it, and on release it either slides on
+  // to the neighbour or springs back. touch-action: pan-y leaves vertical page
+  // scrolling to the browser, so only sideways drags are ours.
+  const viewerRef = useRef(null);
+  const drag = useRef(null);       // { x, y, t, id, locked }
+  const moved = useRef(false);     // swallow the click that ends a drag
+  const [dx, setDx] = useState(0);
+  const [anim, setAnim] = useState(null); // null | -1 | 1 | 0 (springing back)
+
+  const reduceMotion = () =>
+    typeof window !== 'undefined' && window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const go = (dir) => {
+    if (n < 2 || anim !== null) return;
+    if (reduceMotion()) { setIdx((i) => wrap(i + dir)); setDx(0); return; }
+    setAnim(dir);
+  };
+  const next_image = () => go(1);
+  const prev_image = () => go(-1);
+
+  const onTrackEnd = () => {
+    if (anim === 1 || anim === -1) setIdx((i) => wrap(i + anim));
+    setAnim(null);
+    setDx(0);
+  };
+
+  const onPointerDown = (e) => {
+    if (n < 2 || anim !== null || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    drag.current = { x: e.clientX, y: e.clientY, t: performance.now(), id: e.pointerId, locked: false };
+    moved.current = false;
+  };
+  const onPointerMove = (e) => {
+    const d = drag.current;
+    if (!d || d.id !== e.pointerId) return;
+    const mx = e.clientX - d.x, my = e.clientY - d.y;
+    if (!d.locked) {
+      if (Math.abs(mx) < 6 && Math.abs(my) < 6) return;
+      if (Math.abs(my) > Math.abs(mx)) { drag.current = null; return; } // a scroll, not a swipe
+      d.locked = true;
+      moved.current = true;
+      e.currentTarget.setPointerCapture(e.pointerId);
+    }
+    setDx(mx);
+  };
+  const onPointerUp = (e) => {
+    const d = drag.current;
+    drag.current = null;
+    if (!d || !d.locked) return;
+    const w = viewerRef.current ? viewerRef.current.clientWidth : 1;
+    const mx = e.clientX - d.x;
+    const fast = Math.abs(mx) / Math.max(1, performance.now() - d.t) > 0.5; // a flick
+    const dir = Math.abs(mx) > w * 0.18 || (fast && Math.abs(mx) > 24) ? (mx < 0 ? 1 : -1) : 0;
+    if (reduceMotion()) { if (dir) setIdx((i) => wrap(i + dir)); setDx(0); return; }
+    setAnim(dir);
+  };
+
+  // Mouse drag-scroll for the thumbnail strip. Touch already scrolls it natively.
+  const stripDrag = useRef(null);
+  const stripMoved = useRef(false);
+  const onStripDown = (e) => {
+    if (e.pointerType !== 'mouse' || e.button !== 0 || !stripRef.current) return;
+    stripDrag.current = { x: e.clientX, left: stripRef.current.scrollLeft, id: e.pointerId };
+    stripMoved.current = false;
+  };
+  const onStripMove = (e) => {
+    const d = stripDrag.current;
+    if (!d || !stripRef.current) return;
+    const mx = e.clientX - d.x;
+    if (!stripMoved.current && Math.abs(mx) < 5) return;
+    if (!stripMoved.current) { stripMoved.current = true; e.currentTarget.setPointerCapture(d.id); }
+    stripRef.current.scrollLeft = d.left - mx;
+  };
+  const onStripUp = () => { stripDrag.current = null; };
+
+  // Keep the active thumbnail in view as the main image changes.
+  useEffect(() => {
+    const strip = stripRef.current;
+    const thumb = strip && strip.children[idx];
+    if (!thumb) return;
+    const l = thumb.offsetLeft, r = l + thumb.offsetWidth;
+    if (l < strip.scrollLeft + 24 || r > strip.scrollLeft + strip.clientWidth - 24) {
+      strip.scrollTo({ left: l - strip.clientWidth / 2 + thumb.offsetWidth / 2, behavior: reduceMotion() ? 'auto' : 'smooth' });
+    }
+  }, [idx]);
 
   const scrollStrip = (dir) => {
     if (stripRef.current) stripRef.current.scrollBy({ left: dir * 320, behavior: "smooth" });
@@ -155,7 +243,21 @@ export default function ExperiencePage({ experience }) {
 
       {media.length > 0 && (
         <div
-          onClick={media.length > 1 ? next_image : undefined}
+          ref={viewerRef}
+          role={n > 1 ? "region" : undefined}
+          aria-roledescription={n > 1 ? "carousel" : undefined}
+          aria-label={n > 1 ? `${p.title} photos. Drag, swipe or use the arrow keys.` : undefined}
+          tabIndex={n > 1 ? 0 : undefined}
+          onKeyDown={n > 1 ? (e) => {
+            if (e.key === "ArrowRight") { e.preventDefault(); next_image(); }
+            if (e.key === "ArrowLeft") { e.preventDefault(); prev_image(); }
+          } : undefined}
+          onClick={n > 1 ? () => { if (moved.current) { moved.current = false; return; } next_image(); } : undefined}
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={onPointerUp}
+          onPointerCancel={() => { drag.current = null; setDx(0); }}
+          onDragStart={(e) => e.preventDefault()}
           style={{
             // A fixed aspect box, so switching between a portrait and a landscape
             // shot does not resize the window and shove the thumbnails down the page.
@@ -163,35 +265,68 @@ export default function ExperiencePage({ experience }) {
             width: "100%",
             aspectRatio: isMobile ? "4 / 3" : "16 / 10",
             overflow: "hidden",
-            // A whole portrait shot sits on the page color, so the bars read as
-            // margin rather than a grey box.
-            background: tallImages.has(media[idx]) ? T.bg : T.surface,
             marginBottom: T.s.md,
-            cursor: media.length > 1 ? "pointer" : "default",
+            cursor: n > 1 ? (drag.current && drag.current.locked ? "grabbing" : "grab") : "default",
+            touchAction: "pan-y",
+            userSelect: "none",
           }}
         >
-          <img
-            src={media[idx]}
-            alt={`${p.title}, image ${idx + 1} of ${media.length}`}
-            decoding="async"
-            fetchpriority="high"
+          <div
+            onTransitionEnd={(e) => { if (e.target === e.currentTarget) onTrackEnd(); }}
             style={{
-              position: "absolute", inset: 0,
-              width: "100%", height: "100%",
-              // Portrait and square shots are shown whole on the surface well;
-              // cropping them to the box cut off heads. See make-thumbs.py.
-              objectFit: tallImages.has(media[idx]) ? "contain" : "cover",
-              objectPosition: tallImages.has(media[idx]) ? "center" : (p.cropHint || "center"),
-              display: "block",
+              display: "flex", height: "100%",
+              transform: n > 1
+                ? (anim === null
+                    ? `translateX(calc(-100% + ${dx}px))`
+                    : `translateX(${-100 - anim * 100}%)`)
+                : "none",
+              transition: anim === null ? "none" : "transform 0.35s cubic-bezier(.2,.7,.2,1)",
             }}
-          />
+          >
+            {(n > 1 ? [-1, 0, 1] : [0]).map((off) => {
+              const src = media[wrap(idx + off)];
+              const tall = tallImages.has(src);
+              return (
+                <div key={off} aria-hidden={off !== 0 ? "true" : undefined} style={{
+                  position: "relative", flex: "0 0 100%", height: "100%",
+                  // A whole portrait shot sits on the page color, so the bars read as
+                  // margin rather than a grey box.
+                  background: tall ? T.bg : T.surface,
+                }}>
+                  <img
+                    src={src}
+                    alt={off === 0 ? `${p.title}, image ${idx + 1} of ${n}` : ""}
+                    decoding="async"
+                    fetchpriority={off === 0 ? "high" : "low"}
+                    draggable={false}
+                    style={{
+                      position: "absolute", inset: 0,
+                      width: "100%", height: "100%",
+                      // Portrait and square shots are shown whole; cropping them to
+                      // the box cut off heads. See make-thumbs.py.
+                      objectFit: tall ? "contain" : "cover",
+                      objectPosition: tall ? "center" : (p.cropHint || "center"),
+                      display: "block", pointerEvents: "none",
+                    }}
+                  />
+                </div>
+              );
+            })}
+          </div>
         </div>
       )}
 
       {media.length > 1 && (
         <div style={{ position: "relative", marginBottom: T.s.xl }}>
           {overflows && <StripArrow dir={-1} />}
-          <div ref={stripRef} style={{
+          <div ref={stripRef}
+            onPointerDown={onStripDown}
+            onPointerMove={onStripMove}
+            onPointerUp={onStripUp}
+            onPointerCancel={onStripUp}
+            onClickCapture={(e) => { if (stripMoved.current) { e.stopPropagation(); e.preventDefault(); stripMoved.current = false; } }}
+            onDragStart={(e) => e.preventDefault()}
+            style={{
             display: "flex", gap: 8, overflowX: "auto", paddingBottom: 4,
             scrollbarWidth: "none", msOverflowStyle: "none",
             WebkitOverflowScrolling: "touch",
@@ -224,6 +359,7 @@ export default function ExperiencePage({ experience }) {
                   aria-hidden="true"
                   decoding="async"
                   fetchpriority="low"
+                  draggable={false}
                   onError={(e) => {
                     if (e.currentTarget.src !== img) e.currentTarget.src = img;
                   }}

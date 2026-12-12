@@ -38,7 +38,7 @@ export default function Hero() {
             paddingTop: 24,
             textWrap: "pretty",
           }}>
-            From flagship conferences to underground immersive festivals.
+            From flagship conferences to<br />underground immersive festivals.
           </p>
         </div>
 
