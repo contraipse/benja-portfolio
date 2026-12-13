@@ -38,7 +38,15 @@ export default function Hero() {
             paddingTop: 24,
             textWrap: "pretty",
           }}>
-            Experiential creative lead in Los Angeles.<br />From flagship conferences to underground immersive festivals.
+            {/* Role on the site orange, so it reads first. Text on orange is
+                always ink (white fails contrast). */}
+            <span style={{
+              background: T.accent, color: T.text, fontWeight: 600,
+              padding: "2px 6px", boxDecorationBreak: "clone", WebkitBoxDecorationBreak: "clone",
+            }}>Experiential creative lead in Los Angeles.</span>
+            <span style={{ display: "block", marginTop: T.s.sm }}>
+              From flagship conferences to underground immersive festivals.
+            </span>
           </p>
         </div>
 
