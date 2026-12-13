@@ -210,10 +210,14 @@ export default function ExperiencePage({ experience }) {
       <h2 style={{
         ...displayType, fontSize: isMobile ? 20 : 22, lineHeight: 1.2, margin: "0 0 10px",
       }}>{heading}</h2>
-      <p style={{
-        fontFamily: T.sans, fontSize: isMobile ? 15 : 17, color: T.textMuted,
-        lineHeight: 1.75, maxWidth: 660, margin: 0,
-      }}>{children}</p>
+      {/* A plain string with blank lines ("\n\n") renders as separate
+          paragraphs, so long Approach copy can be broken up in the data. */}
+      {(typeof children === "string" ? children.split("\n\n") : [children]).map((para, i) => (
+        <p key={i} style={{
+          fontFamily: T.sans, fontSize: isMobile ? 15 : 17, color: T.textMuted,
+          lineHeight: 1.75, maxWidth: 660, margin: i === 0 ? 0 : `${T.s.md}px 0 0`,
+        }}>{para}</p>
+      ))}
     </section>
   );
 

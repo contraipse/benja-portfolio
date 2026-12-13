@@ -112,21 +112,22 @@ const CLIENT_LOGOS = {
   )},
 };
 
-function ClientLogoItem({ name, isMobile }) {
+function ClientLogoItem({ name, isMobile, scale }) {
   const logo = CLIENT_LOGOS[name];
   if (!logo) return null;
 
   return (
     <div style={{
       display: "flex", alignItems: "center", justifyContent: "center",
-      height: 64,
+      height: isMobile ? 46 : 64,
     }}>
       <div role="img" aria-label={`${name} logo`} style={{
         height: logo.h * 1.15,
         display: "flex", alignItems: "center",
-        // The constraint is GoPro, the widest mark, against a half-width cell
-        // on a 320px phone.
-        transform: isMobile ? "scale(0.9)" : "none",
+        // Phones show three across, so marks shrink. The constraint is GoPro,
+        // the widest mark (~137px), against a third-width cell: 0.62 fits from
+        // 360px up, 0.52 covers a 320px phone.
+        transform: isMobile ? `scale(${scale})` : "none",
       }}>
         {logo.svg(T.text)}
       </div>
@@ -140,16 +141,20 @@ export function ClientLogos() {
   const isMobile = useIsMobile();
   // Column count is driven by real width, not the site-wide mobile flag. The
   // widest mark (GoPro) is 137px, so four across needs ~700px and six needs
-  // ~1024px. 12 logos divide evenly by 2, 4 and 6, so no tier orphans one.
+  // ~1024px. 12 logos divide evenly by 3, 4 and 6, so no tier orphans one.
   const under700 = useIsMobile(699);
   const under1024 = useIsMobile(1023);
-  const columns = under700 ? 2 : under1024 ? 4 : 6;
+  const under360 = useIsMobile(359);
+  // Three across on phones (was two) so the band takes about 220px instead of
+  // ~500px and the first project shows sooner.
+  const columns = under700 ? 3 : under1024 ? 4 : 6;
+  const scale = under360 ? 0.52 : 0.62;
 
   return (
     <section aria-label="Clients" style={{
       background: T.accent,
       padding: isMobile
-        ? `26px ${T.mobilePadX}px 28px`
+        ? `18px ${T.mobilePadX}px 20px`
         : `clamp(24px, 2.6vw, 36px) ${T.padX}`,
       position: "relative", zIndex: 1,
     }}>
@@ -158,11 +163,11 @@ export function ClientLogos() {
         gridTemplateColumns: `repeat(${columns}, 1fr)`,
         justifyItems: "center",
         alignItems: "center",
-        columnGap: isMobile ? 20 : "clamp(24px, 4vw, 64px)",
-        rowGap: isMobile ? 12 : 16,
+        columnGap: isMobile ? 14 : "clamp(24px, 4vw, 64px)",
+        rowGap: isMobile ? 0 : 16,
       }}>
         {clients.map((name) => (
-          <ClientLogoItem key={name} name={name} isMobile={isMobile} />
+          <ClientLogoItem key={name} name={name} isMobile={isMobile} scale={scale} />
         ))}
       </div>
     </section>

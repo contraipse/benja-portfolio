@@ -38,7 +38,7 @@ export default function Hero() {
             paddingTop: 24,
             textWrap: "pretty",
           }}>
-            From flagship conferences to<br />underground immersive festivals.
+            Experiential creative lead in Los Angeles.<br />From flagship conferences to underground immersive festivals.
           </p>
         </div>
 
@@ -59,13 +59,6 @@ export default function Hero() {
               <source src="/img/hero-reel.mp4" type="video/mp4" />
             </video>
           </div>
-          <figcaption style={{ display: "flex", justifyContent: "flex-end", marginTop: 10 }}>
-            <span style={{
-              fontFamily: T.sans, fontSize: 12, fontWeight: 600, letterSpacing: "0.08em",
-              textTransform: "uppercase", lineHeight: 1,
-              padding: "6px 9px", background: T.accent, color: T.text,
-            }}>Highlights</span>
-          </figcaption>
         </figure>
       </div>
     </section>
