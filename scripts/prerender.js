@@ -56,14 +56,12 @@ for (const route of routes) {
 }
 
 // Sitemap, so the new pages get discovered rather than waiting to be stumbled on.
-const today = new Date().toISOString().slice(0, 10);
+// No <lastmod>: stamping every URL with the build date on every deploy tells Google
+// all pages changed every time, and it learns to ignore the field. No <priority>:
+// Google ignores it.
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${routes.map((r) => `  <url>
-    <loc>https://benja.art${r === '/' ? '/' : r}</loc>
-    <lastmod>${today}</lastmod>
-    <priority>${r === '/' ? '1.0' : '0.8'}</priority>
-  </url>`).join('\n')}
+${routes.map((r) => `  <url><loc>https://benja.art${r === '/' ? '/' : r}</loc></url>`).join('\n')}
 </urlset>
 `;
 fs.writeFileSync(path.join(dist, 'sitemap.xml'), sitemap);

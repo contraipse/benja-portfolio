@@ -7,7 +7,23 @@
     { "source": "/stripe-convergence-2016", "destination": "/experiences/stripe-convergence-2016", "permanent": true },
     { "source": "/experiences/sundayfunday", "destination": "/", "permanent": true },
     { "source": "/experiences/alameda-point-partners-whimsy-fest", "destination": "/", "permanent": true },
-    { "source": "/experiences/the-birding-club", "destination": "/", "permanent": true }
+    { "source": "/experiences/the-birding-club", "destination": "/", "permanent": true },
+    { "source": "/contact", "destination": "/#contact", "permanent": true },
+    { "source": "/services-1", "destination": "/", "permanent": true },
+    { "source": "/whimsy-fest", "destination": "/", "permanent": true },
+    { "source": "/gig-car-share-sunday-funday", "destination": "/", "permanent": true },
+    { "source": "/desertdaze", "destination": "/experiences/desertdaze", "permanent": true },
+    { "source": "/doritos-blaze-the-beat", "destination": "/experiences/doritos-blaze-the-beat", "permanent": true },
+    { "source": "/google-cloud-space", "destination": "/experiences/google-cloud-space", "permanent": true },
+    { "source": "/google-experience-studio", "destination": "/experiences/google-experience-studio", "permanent": true },
+    { "source": "/megabots-live-the-wreckoning", "destination": "/experiences/megabots-live-the-wreckoning", "permanent": true },
+    { "source": "/newkind", "destination": "/experiences/newkind", "permanent": true },
+    { "source": "/pepsico-boutiquesensorium", "destination": "/experiences/pepsico-boutique-sensorium", "permanent": true },
+    { "source": "/red-bull-hack-the-hits", "destination": "/experiences/red-bull-hack-the-hits", "permanent": true },
+    { "source": "/save-the-sasquatch", "destination": "/experiences/save-the-sasquatch", "permanent": true },
+    { "source": "/thetown", "destination": "/experiences/thetown", "permanent": true },
+    { "source": "/together-fund", "destination": "/experiences/together-fund", "permanent": true },
+    { "source": "/twitch-quest", "destination": "/experiences/twitchquest", "permanent": true }
   ],
   "headers": [
     {
