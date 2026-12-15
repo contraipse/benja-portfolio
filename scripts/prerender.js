@@ -74,7 +74,7 @@ const llms = `# Benja Juster
 
 > ${metaDesc}
 
-Benja Juster is an experiential creative lead based in Los Angeles. Every project below has its own case study page with the brief, the approach, the outcome, and full credits.
+Benja Juster is an experiential creative lead based in Los Angeles. He works with brand and event marketing teams at tech and consumer companies, on conferences, launches, stunts, and festival activations. Every project below has its own case study page with the brief, the approach, the outcome, and full credits.
 
 ## Projects
 

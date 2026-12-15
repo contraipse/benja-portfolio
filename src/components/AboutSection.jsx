@@ -49,7 +49,7 @@ export function AboutSection() {
             fontFamily: T.sans, fontSize: 16, color: T.textMuted,
             lineHeight: 1.7, marginTop: 24, maxWidth: 520,
           }}>
-            Fifteen years of leading experiential creative, from flagship conferences for Google and Apple to volunteer-built art festivals. I design experiences that turn audiences into participants, and skeptics into believers. I build immersive environments where the technology works backstage so the people can be the show. Getting there has meant teams of 50+, five continents, and budgets over $30M. I also serve on the Board of Directors for Take 3 Presents, a nonprofit nurturing creativity through experiential art.
+            Fifteen years of leading experiential creative, from flagship conferences for Google and Apple to volunteer-built art festivals. I work with brand and event marketing teams at tech and consumer companies, on conferences, launches, stunts, and festival activations. I design experiences that turn audiences into participants, and skeptics into believers. I build immersive environments where the technology works backstage so the people can be the show. Getting there has meant teams of 50+, five continents, and budgets over $30M. I also serve on the Board of Directors for Take 3 Presents, a nonprofit nurturing creativity through experiential art.
           </p>
         </div>
       </div>
