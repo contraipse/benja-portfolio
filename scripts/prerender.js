@@ -66,6 +66,28 @@ ${routes.map((r) => `  <url><loc>https://benja.art${r === '/' ? '/' : r}</loc></
 `;
 fs.writeFileSync(path.join(dist, 'sitemap.xml'), sitemap);
 
+// llms.txt (llmstxt.org): a plain-text map of the site for AI tools, built from
+// the same project data as the pages so it never drifts. The summary reuses the
+// homepage meta description, so the wording here is already approved copy.
+const metaDesc = (template.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '';
+const llms = `# Benja Juster
+
+> ${metaDesc}
+
+Benja Juster is an experiential creative lead based in Los Angeles. Every project below has its own case study page with the brief, the approach, the outcome, and full credits.
+
+## Projects
+
+${liveExperiences.map((e) => `- [${e.title}](https://benja.art${e.url}): ${e.metaDesc}`).join('\n')}
+
+## Contact
+
+- Email: hello@benja.art
+- [LinkedIn](https://www.linkedin.com/in/benjajuster/)
+- [About and contact](https://benja.art/#about)
+`;
+fs.writeFileSync(path.join(dist, 'llms.txt'), llms);
+
 // Note for whoever touches vercel.json: there is deliberately no SPA rewrite.
 // Every route above is written to a real file here, so a catch-all to /index.html
 // could only ever catch URLs that do not exist, and would answer them with the
@@ -77,4 +99,4 @@ fs.writeFileSync(path.join(dist, 'sitemap.xml'), sitemap);
 // fetchable at /server/entry-server.js, since Vercel serves everything in dist.
 fs.rmSync(path.join(dist, 'server'), { recursive: true, force: true });
 
-console.log(`prerendered ${written} routes, sitemap has ${routes.length} urls`);
+console.log(`prerendered ${written} routes, sitemap has ${routes.length} urls, llms.txt written`);
