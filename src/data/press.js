@@ -23,10 +23,13 @@ export const press = [
   // Order matters: on mobile these fall into a two-column grid, so consecutive
   // pairs share a row. BizBash replaced East Bay Times in Dec 2026 after the
   // UNBOUND coverage; its wordmark is the one bizbash.com serves, set in ink.
+  // Event Marketer replaced Reddit for Business in Dec 2026 after Plasticity Lab
+  // was a finalist in its 2026 Experience Design Awards; the wordmark is the one
+  // eventmarketer.com serves, run through scripts/normalize-logos.py.
   { name: "LA Times",           family: "serif", weight: 600, tracking: "0.5px",  logo: "/img/press/la-times.png", logoHeight: 18 },
   { name: "BizBash",            family: "sans",  weight: 800, tracking: "0px",    logo: "/img/press/bizbash.svg", logoHeight: 19 },
   { name: "Pollstar",           family: "sans",  weight: 700, tracking: "0px",    logo: "/img/press/pollstar.png", logoHeight: 18 },
   { name: "SF Magazine",        family: "serif", weight: 500, tracking: "1px",    logo: "/img/press/sf-magazine.png", logoHeight: 20 },
   { name: "Sightline",          family: "sans",  weight: 600, tracking: "1px",    logo: "/img/press/sightline.png", logoHeight: 16 },
-  { name: "Reddit for Business",family: "sans",  weight: 600, tracking: "0.5px",  logo: "/img/press/reddit-for-business.png", logoHeight: 21 },
+  { name: "Event Marketer",     family: "sans",  weight: 800, tracking: "0px",    logo: "/img/press/event-marketer.png", logoHeight: 16 },
 ];
