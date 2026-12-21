@@ -40,7 +40,7 @@ export function SkillsBand() {
         {/* The loop time is fixed, so pace depends on list length: change the
             list and re-check these. Phone type is smaller, so its track is
             shorter and needs a shorter loop. */}
-        <div className="ticker-track" style={{ animationDuration: isMobile ? "15s" : "32s" }}>{run("a")}{run("b")}</div>
+        <div className="ticker-track" style={{ animationDuration: isMobile ? "13.6s" : "29s" }}>{run("a")}{run("b")}</div>
       </div>
     </section>
   );
