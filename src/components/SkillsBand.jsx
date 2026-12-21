@@ -37,10 +37,10 @@ export function SkillsBand() {
         ...displayType, color: T.bg, whiteSpace: "nowrap",
         fontSize: isMobile ? 24 : "clamp(28px, 2.8vw, 44px)", lineHeight: 1.1,
       }}>
-        {/* The loop time is fixed, so a longer list moves faster. These durations
-            are scaled to the list length to keep the old pace. Phone type is
-            smaller, so its track is shorter and needs a shorter loop. */}
-        <div className="ticker-track" style={{ animationDuration: isMobile ? "18s" : "38s" }}>{run("a")}{run("b")}</div>
+        {/* The loop time is fixed, so pace depends on list length: change the
+            list and re-check these. Phone type is smaller, so its track is
+            shorter and needs a shorter loop. */}
+        <div className="ticker-track" style={{ animationDuration: isMobile ? "15s" : "32s" }}>{run("a")}{run("b")}</div>
       </div>
     </section>
   );
