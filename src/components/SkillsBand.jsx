@@ -2,12 +2,12 @@ import { T, displayType } from '../data/tokens';
 import { useIsMobile } from '../hooks/useIsMobile';
 
 export const skills = [
-  "Experience strategy",
+  "Global event strategy",
+  "Strategic partnerships",
   "Creative direction",
   "Experiential design",
   "Interactive technology",
-  "Brand activations",
-  "Building teams",
+  "End-to-end production",
 ];
 
 const srOnly = {
@@ -37,9 +37,10 @@ export function SkillsBand() {
         ...displayType, color: T.bg, whiteSpace: "nowrap",
         fontSize: isMobile ? 24 : "clamp(28px, 2.8vw, 44px)", lineHeight: 1.1,
       }}>
-        {/* Phone type is smaller, so the track is shorter and the same 34s loop
-            crawls. 16s on a phone keeps it at roughly desktop speed or a touch faster. */}
-        <div className="ticker-track" style={{ animationDuration: isMobile ? "16s" : undefined }}>{run("a")}{run("b")}</div>
+        {/* The loop time is fixed, so a longer list moves faster. These durations
+            are scaled to the list length to keep the old pace. Phone type is
+            smaller, so its track is shorter and needs a shorter loop. */}
+        <div className="ticker-track" style={{ animationDuration: isMobile ? "18s" : "38s" }}>{run("a")}{run("b")}</div>
       </div>
     </section>
   );
