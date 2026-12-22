@@ -32,7 +32,7 @@ export default function Hero() {
           {/* Title in the heading face, broken by hand so the wrap looks meant. */}
           <p style={{
             ...displayType,
-            fontSize: isMobile ? "clamp(17px, 5.1vw, 20px)" : "clamp(17px, 1.95vw, 31px)",
+            fontSize: isMobile ? "clamp(16px, 4.5vw, 18px)" : "clamp(16px, 1.7vw, 27px)",
             letterSpacing: "-0.02em",
             lineHeight: 1.2,
             paddingTop: isMobile ? 24 : 30,
@@ -49,7 +49,7 @@ export default function Hero() {
             paddingTop: 12,
             textWrap: "pretty",
           }}>
-            From flagship conferences to underground immersive festivals.
+            From flagship conferences<br />to underground immersive festivals.
           </p>
         </div>
 
