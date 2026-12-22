@@ -4,7 +4,7 @@
 // 6 curated hero activations — ordered for visual rhythm (alternating aspect ratios)
 export const featured = [
   { title: "HubSpot UNBOUND '26", category: "Creative Leadership", year: "2026", client: "HubSpot",
-    desc: "Experiential creative lead for HubSpot's first UNBOUND after the INBOUND rebrand: about a dozen workstreams, including a slime lab with Sloomoo Institute, device-free anti-sessions, three networking hubs, and an NFC scavenger hunt.",
+    desc: "Lead creative producer for HubSpot's first UNBOUND after the INBOUND rebrand: about a dozen workstreams, including a slime lab with Sloomoo Institute, device-free anti-sessions, three networking hubs, and an NFC scavenger hunt.",
     stats: [{ stat: "14,000+", label: "Registrants" }, { stat: "1.6M+", label: "Livestream Viewers" }],
     image: "/img/unbound-01.jpg", cropHint: "center 60%",
     gallery: ["/img/unbound-01.jpg", "/img/unbound-02.jpg", "/img/unbound-03.jpg", "/img/unbound-04.jpg", "/img/unbound-05.jpg", "/img/unbound-06.jpg", "/img/unbound-07.jpg", "/img/unbound-08.jpg", "/img/unbound-09.jpg", "/img/unbound-10.jpg", "/img/unbound-11.jpg", "/img/unbound-12.jpg", "/img/unbound-13.jpg", "/img/unbound-14.jpg", "/img/unbound-15.jpg", "/img/unbound-16.jpg", "/img/unbound-17.jpg", "/img/unbound-18.jpg", "/img/unbound-19.jpg", "/img/unbound-20.jpg", "/img/unbound-21.jpg"],
@@ -70,7 +70,7 @@ export const selectedWork = [
     video: null },
   // ── Bento featured projects (also in hero grid) ──
   { title: "HubSpot UNBOUND '26", category: "Creative Leadership", year: "2026", client: "HubSpot",
-    desc: "Experiential creative lead for HubSpot's first UNBOUND after the INBOUND rebrand: about a dozen workstreams, including a slime lab with Sloomoo Institute, device-free anti-sessions, three networking hubs, and an NFC scavenger hunt.",
+    desc: "Lead creative producer for HubSpot's first UNBOUND after the INBOUND rebrand: about a dozen workstreams, including a slime lab with Sloomoo Institute, device-free anti-sessions, three networking hubs, and an NFC scavenger hunt.",
     stats: [{ stat: "14,000+", label: "Registrants" }, { stat: "1.6M+", label: "Livestream Viewers" }],
     image: "/img/unbound-01.jpg", cropHint: "center 60%",
     gallery: ["/img/unbound-01.jpg", "/img/unbound-02.jpg", "/img/unbound-03.jpg", "/img/unbound-04.jpg", "/img/unbound-05.jpg", "/img/unbound-06.jpg", "/img/unbound-07.jpg", "/img/unbound-08.jpg", "/img/unbound-09.jpg", "/img/unbound-10.jpg", "/img/unbound-11.jpg", "/img/unbound-12.jpg", "/img/unbound-13.jpg", "/img/unbound-14.jpg", "/img/unbound-15.jpg", "/img/unbound-16.jpg", "/img/unbound-17.jpg", "/img/unbound-18.jpg", "/img/unbound-19.jpg", "/img/unbound-20.jpg", "/img/unbound-21.jpg"],
