@@ -122,12 +122,13 @@ function ClientLogoItem({ name, isMobile, scale }) {
       height: isMobile ? 46 : 64,
     }}>
       <div role="img" aria-label={`${name} logo`} style={{
-        height: logo.h * 1.15,
         display: "flex", alignItems: "center",
         // Phones show three across, so marks shrink. The constraint is GoPro,
         // the widest mark (~137px), against a third-width cell: 0.62 fits from
-        // 360px up, 0.52 covers a 320px phone.
-        transform: isMobile ? `scale(${scale})` : "none",
+        // 360px up, 0.52 covers a 320px phone. Shrink the real height, not a
+        // transform: a transform keeps the full-size box, which pushed the grid
+        // past the screen edge and let the page scroll sideways.
+        height: logo.h * 1.15 * (isMobile ? scale : 1),
       }}>
         {logo.svg(T.text)}
       </div>
@@ -160,7 +161,7 @@ export function ClientLogos() {
     }}>
       <div style={{
         display: "grid",
-        gridTemplateColumns: `repeat(${columns}, 1fr)`,
+        gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
         justifyItems: "center",
         alignItems: "center",
         columnGap: isMobile ? 14 : "clamp(24px, 4vw, 64px)",
