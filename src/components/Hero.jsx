@@ -29,24 +29,27 @@ export default function Hero() {
             I create experiences that turn moments into movements.
           </h1>
 
+          {/* Title in the heading face, broken by hand so the wrap looks meant. */}
+          <p style={{
+            ...displayType,
+            fontSize: isMobile ? "clamp(17px, 5.1vw, 20px)" : "clamp(17px, 1.95vw, 31px)",
+            letterSpacing: "-0.02em",
+            lineHeight: 1.2,
+            paddingTop: isMobile ? 24 : 30,
+          }}>
+            Experiential creative director<br />and producer in Los&nbsp;Angeles.
+          </p>
+
           <p style={{
             fontFamily: T.sans,
             fontSize: isMobile ? 16 : "clamp(16px, 1.35vw, 19px)",
             lineHeight: 1.5,
             color: T.textMuted,
             margin: 0,
-            paddingTop: 24,
+            paddingTop: 12,
             textWrap: "pretty",
           }}>
-            {/* Role on the site orange, so it reads first. Text on orange is
-                always ink (white fails contrast). */}
-            <span style={{
-              background: T.accent, color: T.text, fontWeight: 600,
-              padding: "2px 6px", boxDecorationBreak: "clone", WebkitBoxDecorationBreak: "clone",
-            }}>Experiential creative director and producer in Los&nbsp;Angeles.</span>
-            <span style={{ display: "block", marginTop: T.s.sm }}>
-              From flagship conferences to underground immersive festivals.
-            </span>
+            From flagship conferences to underground immersive festivals.
           </p>
         </div>
 
