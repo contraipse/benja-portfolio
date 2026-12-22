@@ -46,8 +46,8 @@ export function AboutSection() {
         <div>
           <h2 style={{
             ...displayType,
-            fontSize: isMobile ? "clamp(28px, 8vw, 38px)" : "clamp(32px, 3.9vw, 58px)",
-            lineHeight: 1.08, textWrap: "balance",
+            fontSize: isMobile ? "clamp(28px, 8vw, 38px)" : "clamp(26px, 3.5vw, 41px)",
+            lineHeight: 1.08, textWrap: "balance", maxWidth: 520,
           }}>
             I translate complex ideas into human stories.
           </h2>
