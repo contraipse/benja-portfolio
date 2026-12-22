@@ -74,7 +74,7 @@ const llms = `# Benja Juster
 
 > ${metaDesc}
 
-Benja Juster is an experiential creative lead based in Los Angeles. He works with brand and event marketing teams at tech and consumer companies on launches, stunts, and activations. Every project below has its own case study page with the brief, the approach, the outcome, and full credits.
+Benja Juster is an experiential creative director and producer based in Los Angeles. Juster designs and produces conferences, launches, and brand activations that turn audiences into participants, and leads creative production for HubSpot's global events. Past work runs from a $30M briefing center for Google Cloud to art festivals run by volunteers. Juster also serves on the board of Take 3 Presents, a nonprofit behind some of those festivals. Every project below has its own case study page with the brief, the approach, the outcome, and full credits.
 
 ## Projects
 

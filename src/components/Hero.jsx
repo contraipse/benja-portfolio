@@ -43,7 +43,7 @@ export default function Hero() {
             <span style={{
               background: T.accent, color: T.text, fontWeight: 600,
               padding: "2px 6px", boxDecorationBreak: "clone", WebkitBoxDecorationBreak: "clone",
-            }}>Experiential creative lead in Los Angeles.</span>
+            }}>Experiential creative director and producer in Los Angeles.</span>
             <span style={{ display: "block", marginTop: T.s.sm }}>
               From flagship conferences to underground immersive festivals.
             </span>
