@@ -39,7 +39,7 @@ export default function Nav() {
         display: "flex",
         justifyContent: "space-between",
         alignItems: "center",
-        padding: isMobile ? "0 20px" : "0 clamp(24px, 5vw, 64px)",
+        padding: isMobile ? "0 20px" : `0 ${T.padX}`,
         height: isMobile ? 60 : 72,
         background: T.bg,
       }}>

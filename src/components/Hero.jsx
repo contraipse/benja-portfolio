@@ -25,6 +25,8 @@ export default function Hero() {
             ...displayType,
             fontSize: isMobile ? "clamp(34px, 9.5vw, 48px)" : "clamp(38px, 4.5vw, 72px)",
             lineHeight: 1.02,
+            // The big stems start ~2px in from the margin; pull them onto the title's edge.
+            marginLeft: "-0.03em",
           }}>
             I create experiences that turn moments into movements.
           </h1>
@@ -32,7 +34,7 @@ export default function Hero() {
           {/* Title in the heading face, broken by hand so the wrap looks meant. */}
           <p style={{
             ...displayType,
-            fontSize: isMobile ? "clamp(16px, 4.5vw, 18px)" : "clamp(16px, 1.7vw, 27px)",
+            fontSize: isMobile ? 18 : "clamp(17px, 1.7vw, 27px)",
             letterSpacing: "-0.02em",
             lineHeight: 1.2,
             paddingTop: isMobile ? 24 : 30,
@@ -43,7 +45,7 @@ export default function Hero() {
           <p style={{
             fontFamily: T.sans,
             fontSize: isMobile ? 16 : "clamp(16px, 1.35vw, 19px)",
-            lineHeight: 1.5,
+            lineHeight: 1.35,
             color: T.textMuted,
             margin: 0,
             paddingTop: 12,
