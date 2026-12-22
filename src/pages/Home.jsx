@@ -12,7 +12,7 @@ import Footer from '../components/Footer';
 
 export default function Home() {
   useDocumentHead(
-    'Benja Juster — Experiential Creative Lead',
+    'Benja Juster — Experiential Creative Director and Producer',
     'Benja Juster is an experiential creative director and producer with 15 years of large-scale brand experiences for Google, Apple, Riot Games, PepsiCo, and Stripe.'
   );
   return (
